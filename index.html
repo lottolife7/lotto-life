@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>로또 인생 - 픽셀 라이프</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Galmuri11&display=swap');
+:root{--ink:#24263a;--cream:#f5eddb;--mint:#9bd4a7;--yellow:#f5cc61;--pink:#e98b9e;--blue:#78a9d8}
+*{box-sizing:border-box}body{margin:0;background:#1c2030;color:var(--cream);font-family:'Galmuri11',monospace;font-size:17px;image-rendering:pixelated}
+.wrap{max-width:1180px;margin:auto;padding:18px}#gameWrap{display:none}body.started #gameWrap{display:block}body.started .intro{display:none}.intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#1c2030;padding:20px}.intro-card{width:min(500px,100%);background:#2b3043;border:4px solid var(--yellow);box-shadow:8px 8px #10131d;padding:24px;text-align:center}.intro-card h1{font-family:'Press Start 2P';font-size:clamp(16px,4vw,24px);line-height:1.8;color:var(--yellow)}.intro-card p{color:#c5cbe0;line-height:1.7}.intro-card input{width:100%;padding:12px;font:inherit;background:#202438;color:#fff;border:2px solid #65708a;margin:12px 0}.intro-card .btn{width:100%;background:#5e9c78}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.logo{font-family:'Press Start 2P';font-size:clamp(14px,2.5vw,22px);color:var(--yellow);line-height:1.7}.sub{color:#b5bacb;font-size:14px}.badge{border:2px solid #58617a;padding:8px 10px;background:#282d40;font-size:13px}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:14px}.panel{border:3px solid #4a5169;background:#2b3043;box-shadow:5px 5px 0 #10131d;padding:12px}.scene{position:relative;overflow:hidden;min-height:360px;border:4px solid #34364b;background:#a9c5ce}.scene svg{width:100%;height:100%;position:absolute;inset:0}.scene-label{position:absolute;left:10px;top:10px;background:#202438dd;padding:7px 9px;font-size:13px;border:2px solid #525a74}.scene-bottom{position:absolute;bottom:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:end}.bubble{background:#f5eddb;color:#25263b;border:3px solid #25263b;padding:8px;max-width:65%;font-size:14px;box-shadow:3px 3px #7b7e91}.character{position:absolute;bottom:54px;left:48%;width:44px;height:76px;transition:left .5s;filter:drop-shadow(3px 3px #333)}.character .head{width:30px;height:26px;background:#f2c49d;margin:auto;border:3px solid #202438;position:relative;transition:all .4s}.character .wrinkle{position:absolute;display:none;left:3px;right:3px;top:14px;height:2px;background:#a87968;box-shadow:0 4px #a87968}.character .body,.character .hair{transition:all .4s}.character.age-40 .hair{background:#71665e}.character.age-60 .hair{background:#aaa9a4}.character.age-60 .head{background:#dcae91}.character.age-60 .wrinkle{display:block}.character.age-60 .body{background:#777f91}.character.age-80 .hair{background:#e2e0d8}.character.age-80 .head{background:#c99e87}.character.age-80 .body{background:#77717f}.character.age-80{transform:scale(.96);filter:grayscale(.18) drop-shadow(3px 3px #333)}.character .hair{position:absolute;top:-4px;left:-3px;width:30px;height:10px;background:#49352c}.character .body{width:34px;height:34px;background:#638bc5;border:3px solid #202438;margin:auto}.character .legs{display:flex;justify-content:center;gap:4px}.character .legs i{display:block;width:12px;height:16px;background:#34456b;border:2px solid #202438}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.stat{background:#202438;padding:9px;border:2px solid #4a5169}.stat small{display:block;color:#aeb5ca;font-size:12px;margin-bottom:6px}.stat strong{font-size:18px}.meter{height:7px;background:#444b60;margin-top:7px}.meter span{display:block;height:100%;background:var(--mint)}
+h2{font-size:16px;margin:0 0 10px;color:var(--yellow)}.rightcol{display:grid;gap:14px;align-content:start}.money{font-size:28px;color:#a9e3b2;font-weight:bold}.day{color:#c5cbe0}.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.btn{cursor:pointer;border:0;border-bottom:4px solid #121522;background:#586a88;color:#fff;padding:12px 9px;font:inherit;font-size:15px;transition:transform .08s}.btn:hover{filter:brightness(1.15)}.btn:active{transform:translateY(3px);border-bottom-width:1px}.btn.work{background:#5e9c78}.btn.rest{background:#7279aa}.btn.food{background:#c08c50}.btn.lotto{background:#b77b49}.btn.advance{background:#777a8c}.btn.upgrade{background:#a66d9c}.lotto-area{background:#202438;padding:10px;border:2px dashed #65708a}.balls{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px 0}.ball{border-radius:50%;width:34px;height:34px;display:grid;place-items:center;background:#f5cc61;color:#29263a;font-weight:bold;border:2px solid #29263a;box-shadow:2px 2px #111}.ball.blue{background:#7eb5df}.ball.red{background:#ec8c8c}.ball.gray{background:#d4d6dd}.ball.green{background:#9bd4a7}.result{font-size:14px;line-height:1.65;min-height:48px;color:#d6d9e6}.log{max-height:180px;overflow:auto;font-size:13px;line-height:1.7;color:#c4c9d8}.log div{border-bottom:1px dotted #50566c;padding:3px 0}.bottom{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.footnote{font-size:12px;color:#9ea5ba;margin-top:12px}.modal{display:none;position:fixed;inset:0;background:#10131dcc;place-items:center;padding:20px;z-index:9}.modal.show{display:grid}.modalbox{max-width:460px;width:100%;background:#2b3043;border:4px solid var(--yellow);padding:20px;box-shadow:8px 8px #0b0d15;text-align:center}.modalbox h2{font-family:'Press Start 2P';font-size:14px;line-height:2}.modalbox .prize{font-size:25px;color:var(--yellow);margin:15px}.modalbox button{margin-top:10px;width:100%}
+.sim-hero{display:grid;gap:10px}.age-line{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.age-line>div,.summary-item{background:#202438;border:2px solid #4a5169;padding:10px}.age-line small,.summary-item small{display:block;color:#aeb5ca;font-size:12px;margin-bottom:6px}.age-line strong{font-size:17px}.summary-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.summary-item strong{font-size:17px}.rank-record{margin-top:12px;line-height:1.9;color:#d6d9e6}.rank-record b{color:var(--yellow)}.character .head{position:relative}.character.age-40 .wrinkle,.character.age-40 .hair{display:block}.character.age-40 .wrinkle{display:block;opacity:.35}.character.age-40 .hair{background:#71665e}
+/* LIFE DASHBOARD redesign */
+.logo{font-family:'Galmuri11',monospace;font-size:clamp(24px,4vw,34px);letter-spacing:1px;color:#f5cc61;text-shadow:3px 3px #10131d;line-height:1.35}
+.top{align-items:center}.top>div:first-child{display:grid;gap:5px}.sub{font-size:14px;color:#cbd4e8}
+.scene{border-color:#27344b;box-shadow:inset 0 0 0 2px #f5eddb;min-height:360px!important;background:linear-gradient(#91c4dc 0 66%,#79a77a 66% 100%)!important}
+.scene:before{content:'☀';position:absolute;right:9%;top:11%;font-size:clamp(34px,6vw,58px);color:#ffe58c;text-shadow:2px 2px #d9a84d;opacity:.95}
+.scene:after{content:'';position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(90deg,#75976c,#8eaf78,#71956b);clip-path:polygon(0 35%,20% 5%,40% 45%,65% 0,85% 40%,100% 15%,100% 100%,0 100%);z-index:0}
+.scene-label{z-index:2;border-color:#f5cc61;color:#f5eddb;font-weight:bold;letter-spacing:.5px;box-shadow:2px 2px #111}
+.character{z-index:2;left:48%;bottom:55px}.scene-bottom{z-index:3}.bubble{max-width:68%;font-weight:bold;box-shadow:4px 4px #25263b}
+.life-dashboard{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.life-stat{min-width:0;background:linear-gradient(145deg,#252a3c,#1c2030);border:2px solid #49536b;padding:10px 9px;box-shadow:2px 2px #111;}
+.life-stat small{display:block;color:#aebbd2;font-size:12px;line-height:1.35;margin-bottom:6px}
+.life-stat strong{display:block;color:#f5eddb;font-size:clamp(15px,1.8vw,20px);line-height:1.35;overflow-wrap:anywhere}
+.life-stat.highlight{border-color:#83c99a;background:linear-gradient(145deg,#263b35,#1c2030)}.life-stat.highlight strong{color:#a9e3b2}
+.life-news{margin-top:10px;border:2px solid #e1b957;background:linear-gradient(110deg,#31354a,#222638);padding:12px 14px;box-shadow:3px 3px #10131d;line-height:1.6}
+.news-kicker{color:#f5cc61;font-size:11px;letter-spacing:1.5px;margin-bottom:5px;font-weight:bold}.life-news #lifeNewsText{font-size:14px}
+
+/* LIFE SCENE + CELEBRATION */
+/* ROTATING LIFE WORLDS */
+.scene.theme-meadow{background:linear-gradient(#91c9e8 0 62%,#83b77b 62% 100%)!important}
+.scene.theme-night{background:linear-gradient(#101b3d 0 70%,#27395a 70% 100%)!important}
+.scene.theme-night:before{content:'☾';color:#fff0b5;text-shadow:0 0 18px #fff0b5}
+.scene.theme-night:after{height:35%;background:linear-gradient(90deg,#172747,#263d61,#172747);clip-path:polygon(0 40%,18% 15%,34% 45%,52% 10%,72% 42%,88% 18%,100% 35%,100% 100%,0 100%)}
+.scene.theme-ocean{background:linear-gradient(#70b9dc 0 48%,#287fae 48% 100%)!important}
+.scene.theme-ocean:before{content:'☀';color:#fff0a5}
+.scene.theme-ocean:after{height:45%;background:repeating-linear-gradient(175deg,#2d83b1 0 13px,#4da4c5 14px 22px,#246e9d 23px 34px);clip-path:polygon(0 10%,100% 0,100% 100%,0 100%)}
+.scene.theme-mountain{background:linear-gradient(#a9c9d8 0 55%,#789b75 55% 100%)!important}
+.scene.theme-mountain:before{content:'☁';color:#f8f5e8;text-shadow:-65px 34px #f8f5e8}
+.scene.theme-mountain:after{height:55%;background:linear-gradient(135deg,transparent 0 20%,#536e68 20% 38%,transparent 38%),linear-gradient(45deg,transparent 0 28%,#405b58 28% 48%,transparent 48%),linear-gradient(90deg,#799a70,#9ab57b);clip-path:polygon(0 70%,20% 5%,38% 62%,62% 0,82% 58%,100% 12%,100% 100%,0 100%)}
+.scene.theme-city{background:linear-gradient(#172746 0 65%,#37445d 65% 100%)!important}
+.scene.theme-city:before{content:'✦';color:#ffe58c;text-shadow:-85px 35px #fff,-30px 75px #fff,60px 25px #fff}
+.scene.theme-city:after{height:48%;background:repeating-linear-gradient(90deg,#202b43 0 38px,#34445e 39px 43px,#202b43 44px 75px);clip-path:polygon(0 30%,12% 30%,12% 0,27% 0,27% 45%,42% 45%,42% 15%,57% 15%,57% 0,72% 0,72% 38%,88% 38%,88% 8%,100% 8%,100% 100%,0 100%)}
+.scene.theme-space{background:radial-gradient(ellipse at 50% 120%,#573b86 0,#17153c 52%,#080d24 100%)!important}
+.scene.theme-space:before{content:'✦';color:#fff;text-shadow:-90px 35px #fff,75px 58px #b8d8ff,25px -4px #fff,-35px 90px #ffe58c;font-size:48px}
+.scene.theme-space:after{height:42%;background:linear-gradient(90deg,#30285d,#55417c,#292454);clip-path:polygon(0 55%,18% 35%,35% 58%,54% 22%,73% 48%,100% 15%,100% 100%,0 100%)}
+.scene.theme-sunset{background:linear-gradient(#f49b82 0,#f5c18c 52%,#6e8290 53%,#384b61 100%)!important}
+.scene.theme-sunset:before{content:'◉';color:#ffe0a1;text-shadow:0 0 24px #ffb66d}
+.scene.theme-sunset:after{height:32%;background:linear-gradient(90deg,#34475b,#596578,#34475b);clip-path:polygon(0 30%,20% 0,40% 35%,60% 5%,80% 40%,100% 10%,100% 100%,0 100%)}
+.scene.theme-forest{background:linear-gradient(#9fc9ad 0 48%,#315d4b 48% 100%)!important}
+.scene.theme-forest:before{content:'☀';color:#ffedb1}
+.scene.theme-forest:after{height:48%;background:repeating-linear-gradient(90deg,#254b3d 0 22px,#3d7250 23px 42px,#1f493c 43px 65px);clip-path:polygon(0 25%,8% 0,16% 25%,24% 0,32% 25%,40% 0,48% 25%,56% 0,64% 25%,72% 0,80% 25%,88% 0,100% 25%,100% 100%,0 100%)}
+.scene.theme-night .pixel-cloud,.scene.theme-space .pixel-cloud,.scene.theme-city .pixel-cloud{opacity:.18}
+.scene.theme-ocean .pixel-house,.scene.theme-space .pixel-house,.scene.theme-night .pixel-house{display:none}
+.scene.theme-mountain .pixel-house,.scene.theme-forest .pixel-house{opacity:.35}
+.scene-theme-tag{position:absolute;right:10px;top:10px;z-index:4;background:#202438dd;border:2px solid #f5cc61;padding:7px 9px;font-size:12px;color:#fff;box-shadow:2px 2px #111}
+@keyframes starTwinkle{0%,100%{opacity:.7}50%{opacity:1}}
+.scene.theme-space:before,.scene.theme-night:before,.scene.theme-city:before{animation:starTwinkle 2s ease-in-out infinite}
+
+.scene{isolation:isolate;background:linear-gradient(#8dc8e8 0 62%,#86b87d 62% 100%)!important}
+.scene-decor{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.pixel-cloud{position:absolute;width:66px;height:18px;background:#f8f5e8;border:3px solid #4a6478;box-shadow:12px -9px 0 -2px #f8f5e8,24px -3px 0 -2px #f8f5e8;animation:cloudDrift 18s linear infinite}
+.pixel-cloud.c1{left:13%;top:23%;transform:scale(.8)}.pixel-cloud.c2{left:65%;top:36%;transform:scale(.6);animation-duration:25s}
+.pixel-house{position:absolute;bottom:21%;width:76px;height:60px;background:#f4d8a1;border:4px solid #35445b;box-shadow:inset 0 -12px #d6a86d}
+.pixel-house:before{content:'';position:absolute;left:-10px;top:-25px;width:88px;height:28px;background:#bb6f61;border:4px solid #35445b;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.pixel-house:after{content:'';position:absolute;left:28px;bottom:0;width:18px;height:30px;background:#5b718d;border:3px solid #35445b}
+.pixel-house.h1{left:8%;transform:scale(.72)}.pixel-house.h2{right:10%;transform:scale(.95);background:#c8e0b4}
+.scene:after{z-index:0}.scene .character{z-index:3}.scene-decor{z-index:1}.scene-label,.scene-bottom{z-index:4}
+.character{transform-origin:center bottom;animation:characterIdle 2.8s ease-in-out infinite}.character.age-60,.character.age-80{animation-duration:4s}
+@keyframes cloudDrift{0%{translate:-8px 0}50%{translate:14px 0}100%{translate:-8px 0}}
+@keyframes characterIdle{0%,100%{translate:0 0}50%{translate:0 -3px}}
+.event-card{border:2px solid #f5cc61;background:linear-gradient(145deg,#39344e,#202438);padding:12px;margin:8px 0 12px;box-shadow:0 0 18px #f5cc6133;text-align:center;animation:eventReveal .45s ease-out both}
+.event-card .event-emoji{font-size:38px;display:block;margin-bottom:5px}.event-card .event-head{color:#f5cc61;font-size:12px;letter-spacing:1px;font-weight:bold}.event-card .event-title{font-size:20px;font-weight:bold;margin:8px 0;color:#fff}.event-card .event-desc{color:#d6d9e6;font-size:13px;line-height:1.6}
+#winModal.show.event-rank-1 .modalbox{border-color:#ffdf63;box-shadow:0 0 0 3px #f5cc6133,0 0 36px #f5cc61aa,8px 8px #0b0d15;animation:jackpotPulse 1.4s ease-in-out infinite alternate}
+#winModal.show.event-rank-2 .modalbox{border-color:#b9d5ff;box-shadow:0 0 28px #8bbcff88,8px 8px #0b0d15}
+#winModal.show.event-rank-3 .modalbox{border-color:#f1a66b;box-shadow:0 0 22px #f1a66b66,8px 8px #0b0d15}
+@keyframes jackpotPulse{from{filter:brightness(1)}to{filter:brightness(1.2)}}
+@keyframes eventReveal{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:480px){.pixel-house.h2{right:2%;transform:scale(.68)}.pixel-house.h1{left:1%;transform:scale(.58)}.event-card .event-title{font-size:18px}.event-card .event-emoji{font-size:32px}}
+@media(max-width:800px){
+ .wrap{padding:12px;max-width:100%;}
+ .grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .bottom{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}
+ .rightcol{gap:12px}
+ .scene{min-height:280px!important}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .life-dashboard{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .life-stat{padding:9px 8px}
+ .life-news{padding:10px;font-size:13px}
+ .top{align-items:flex-start;flex-direction:column;gap:8px;margin-bottom:12px}
+ .logo{font-size:clamp(22px,6vw,30px);overflow-wrap:anywhere}
+ .badge{max-width:100%;font-size:12px;line-height:1.5}
+ .panel{padding:10px;box-shadow:3px 3px 0 #10131d}
+ .actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .btn{min-height:48px;padding:12px 8px;font-size:14px;line-height:1.35;touch-action:manipulation}
+ .age-line{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .age-line>div{padding:8px 6px;min-width:0}
+ .age-line small{font-size:11px}
+ .age-line strong{font-size:clamp(13px,3.5vw,16px);overflow-wrap:anywhere}
+ .summary-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .summary-item{padding:9px 7px;min-width:0}
+ .summary-item strong{font-size:clamp(14px,4vw,17px);overflow-wrap:anywhere}
+ .rank-record{font-size:14px;overflow-wrap:anywhere}
+ .log{max-height:220px;overflow:auto;-webkit-overflow-scrolling:touch}
+ .ball{width:32px;height:32px}
+ .balls{gap:5px}
+ .scene-label{font-size:12px}
+ .bubble{max-width:75%;font-size:13px;line-height:1.45}
+ .modal{padding:10px;align-items:center;overflow:auto}
+ .modalbox{max-height:calc(100dvh - 20px);overflow:auto;padding:14px;width:100%;max-width:460px;-webkit-overflow-scrolling:touch}
+ .modalbox h2{font-size:12px;overflow-wrap:anywhere}
+ .modalbox .prize{font-size:clamp(18px,5vw,24px);margin:10px 0}
+ .intro{padding:14px;overflow:auto}
+ .intro-card{padding:18px;width:min(500px,100%);margin:auto}
+ .intro-card h1{font-size:clamp(15px,5vw,22px)}
+ .intro-card input{min-height:48px;margin:8px 0;font-size:16px}
+ .intro-card p{font-size:14px}
+ #fastTickets{min-height:48px;font-size:16px!important}
+}
+@media(max-width:480px){
+ body{font-size:16px}
+ .wrap{padding:9px}
+ .panel{padding:9px;border-width:2px}
+ .scene{min-height:250px!important}
+ .character{transform:scale(.92);transform-origin:bottom center}
+ .scene-bottom{left:7px;right:7px;bottom:7px}
+ .bubble{max-width:78%;padding:6px;font-size:12px}
+ .age-line{grid-template-columns:1fr 1fr}
+ .age-line>div:last-child{grid-column:1/-1}
+ .actions{grid-template-columns:1fr}
+ .btn{font-size:15px}
+ .money{font-size:24px}
+ .stat strong{font-size:16px}
+ .footnote{line-height:1.6}
+ .modalbox{padding:12px}
+ #shareCardPreview{padding:11px!important}
+ #shareCardPreview #cardName{font-size:19px!important;overflow-wrap:anywhere}
+ #shareCardPreview #cardEnding{font-size:13px!important;line-height:1.5}
+ #shareCardPreview small{font-size:11px}
+ #shareCardPreview [id^="card"]{overflow-wrap:anywhere}
+}
+@media(max-width:360px){
+ .wrap{padding:7px}
+ .logo{font-size:12px}
+ .age-line{grid-template-columns:1fr}
+ .age-line>div:last-child{grid-column:auto}
+ .life-dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .life-stat strong{font-size:15px}
+ .actions .btn{padding:11px 6px}
+ .summary-item strong{font-size:14px}
+}
+
+/* CLEAN SCENE STORY LAYOUT */
+.scene-atmosphere{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.scene-atmosphere:before,.scene-atmosphere:after{content:'✦';position:absolute;color:#fff8d7;font-size:18px;text-shadow:0 0 8px #fff;opacity:0;animation:driftSpark 7s linear infinite}
+.scene-atmosphere:before{left:18%;top:20%;animation-delay:-2s}.scene-atmosphere:after{left:78%;top:33%;font-size:13px;animation-delay:-5s}
+.scene.theme-space .scene-atmosphere:before,.scene.theme-space .scene-atmosphere:after,.scene.theme-night .scene-atmosphere:before,.scene.theme-night .scene-atmosphere:after,.scene.theme-city .scene-atmosphere:before,.scene.theme-city .scene-atmosphere:after{opacity:.9}
+.scene.theme-ocean .scene-atmosphere:before,.scene.theme-ocean .scene-atmosphere:after{content:'﹏';color:#e4faff;opacity:.7;animation:seaGlint 4s ease-in-out infinite alternate}
+.scene.theme-sunset .scene-atmosphere:before,.scene.theme-sunset .scene-atmosphere:after{content:'✧';color:#fff0c7;opacity:.8}
+@keyframes driftSpark{0%{transform:translate3d(0,18px,0) rotate(0);opacity:0}25%{opacity:.9}80%{opacity:.7}100%{transform:translate3d(35px,-95px,0) rotate(100deg);opacity:0}}
+@keyframes seaGlint{from{transform:translateX(-8px);opacity:.25}to{transform:translateX(18px);opacity:.9}}
+
+.scene-label,.scene-theme-tag,.bubble{display:none!important}
+.scene{min-height:390px!important;transition:background .8s ease;}
+.scene-bottom{position:absolute;left:12px;right:12px;bottom:12px;z-index:5;display:block}
+.scene-story{margin:0;width:min(560px,100%);border:2px solid #f5cc61;background:linear-gradient(110deg,rgba(25,30,48,.94),rgba(38,43,62,.88));backdrop-filter:blur(4px);box-shadow:4px 4px #10131d;padding:11px 14px;line-height:1.55}
+.scene-story .news-kicker{font-size:11px;margin-bottom:4px;color:#ffdc82}
+.scene-story #lifeNewsText{font-size:14px;color:#fff7e7}
+.scene .character{bottom:112px;left:50%;}
+.scene.theme-space .character{filter:drop-shadow(0 0 8px #b9a6ff) drop-shadow(3px 3px #333)}
+.scene.theme-ocean:after{animation:waveShift 5s ease-in-out infinite alternate}
+.scene.theme-space:after{animation:planetFloat 7s ease-in-out infinite alternate}
+.scene.theme-sunset:before{animation:sunsetGlow 4s ease-in-out infinite alternate}
+.scene.theme-forest:after{animation:forestSway 6s ease-in-out infinite alternate}
+.scene.theme-night:before{animation:starTwinkle 2s ease-in-out infinite}
+.scene.theme-city:after{background-image:repeating-linear-gradient(90deg,#202b43 0 38px,#34445e 39px 43px,#202b43 44px 75px),repeating-linear-gradient(90deg,transparent 0 20px,#ffe58c 21px 24px,transparent 25px 38px);}
+@keyframes waveShift{from{background-position:0 0}to{background-position:30px 8px}}
+@keyframes planetFloat{from{transform:translateY(0)}to{transform:translateY(-9px)}}
+@keyframes sunsetGlow{from{filter:drop-shadow(0 0 4px #ffb66d)}to{filter:drop-shadow(0 0 22px #ffb66d)}}
+@keyframes forestSway{from{filter:brightness(.92)}to{filter:brightness(1.12)}}
+@media(max-width:700px){.scene{min-height:330px!important}.scene-story{padding:9px 10px}.scene-story #lifeNewsText{font-size:13px}.scene .character{bottom:116px;left:48%}}
+
+
+.site-footer{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;background:rgba(20,24,37,.96);border-top:1px solid #414961;color:#aeb5ca;font-size:12px;text-align:center;backdrop-filter:blur(8px)}
+.site-footer a{color:#f5cc61;text-decoration:none}.site-footer a:hover{text-decoration:underline}
+body{padding-bottom:58px}
+@media(max-width:520px){.site-footer{font-size:11px;padding:10px 8px;gap:6px}body{padding-bottom:66px}}
+</style></head><body>
+<div class="intro" id="introScreen"><div class="intro-card"><h1>LOTTO LIFE</h1><p>가상 로또 시뮬레이션을 시작합니다.<br>닉네임과 시작 나이를 설정해주세요.</p><input id="playerNameInput" maxlength="20" placeholder="이름 / 닉네임" autocomplete="nickname"><input id="playerAgeInput" type="number" min="1" max="100" value="" placeholder="시작 나이" aria-label="시작 나이"><button class="btn" onclick="startGame()">시작하기</button></div></div>
+<div class="wrap" id="gameWrap"><header class="top"><div><div class="logo" id="gameTitle">로또 인생</div><div class="sub" id="lifeTitle">🍀 평범한 로또 도전자</div></div><div class="badge" id="dateBadge">19세 · 2026년 11월 27일</div></header>
+<div class="grid"><main>
+<section class="panel">
+ <div class="sim-hero">
+  <div class="scene" id="scene" style="min-height:300px;background:linear-gradient(#9fc9d5 0 68%,#7e9b76 68% 100%)">
+   <div class="scene-atmosphere" aria-hidden="true"></div><div class="scene-decor" aria-hidden="true"><div class="pixel-cloud c1"></div><div class="pixel-cloud c2"></div><div class="pixel-house h1"></div><div class="pixel-house h2"></div></div>
+   <div class="character age-19" id="character"><div class="head"><div class="hair"></div><div class="wrinkle"></div></div><div class="body"></div><div class="legs"><i></i><i></i></div></div>
+   <div class="scene-bottom"><div class="life-news scene-story" id="lifeNews"><div class="news-kicker">✦ TODAY'S STORY · 오늘의 이야기</div><div id="lifeNewsText">로또를 시작한 첫날. 이 작은 기대가 인생의 어떤 장면으로 이어질까?</div></div></div>
+  </div>
+  <div class="life-dashboard"><div class="life-stat"><small>⏳ 살아온 시간</small><strong id="elapsedDisplay">0일</strong></div><div class="life-stat"><small>🎂 현재 나이</small><strong id="ageDisplay">19세</strong></div><div class="life-stat"><small>📅 현재 연도</small><strong id="simDateDisplay">2026년</strong></div><div class="life-stat"><small>🎫 구매 게임</small><strong id="ticketCount">0게임</strong></div><div class="life-stat"><small>💰 누적 당첨금</small><strong id="winnings">0원</strong></div><div class="life-stat"><small>💸 누적 구매액</small><strong id="lottoSpent">0원</strong></div><div class="life-stat highlight"><small>📈 누적 손익</small><strong id="netResult">0원</strong></div><div class="life-stat"><small>🏅 최고 당첨</small><strong id="highestRank">아직 없음</strong></div></div>
+ </div>
+</section>
+<section class="panel" style="margin-top:14px">
+ <h2>⏩ 로또 시뮬레이션</h2>
+ <div class="day" style="margin-bottom:10px">매주 자동으로 로또를 구매하고 추첨합니다. 선택한 구매 게임 수와 관계없이 시뮬레이션은 계속 진행됩니다.</div>
+ <div style="background:#202438;padding:12px;border:2px solid #4a5169">
+  <label for="fastTickets" class="day">매주 자동 구매 수량</label>
+  <select id="fastTickets" style="width:100%;margin-top:7px;padding:10px;font:inherit;background:#2b3043;color:#fff;border:2px solid #65708a"><option value="1">1게임 · 주 1,000원</option><option value="5">5게임 · 주 5,000원</option><option value="10" selected>10게임 · 주 10,000원</option><option value="50">50게임 · 주 50,000원</option><option value="100">100게임 · 주 100,000원</option></select>
+ </div>
+ <div class="actions" style="margin-top:10px"><button class="btn advance" onclick="fastForward(28)">📅 1개월 진행</button><button class="btn advance" onclick="fastForward(365)">🗓️ 1년 진행</button></div>
+ <div class="actions" style="margin-top:8px"><button class="btn lotto" onclick="fastForward(3650)">⏩ 10년 진행</button><button class="btn upgrade" onclick="shareResult()">🔗 결과 공유하기</button></div>
+ <div class="footnote">구매 금액은 시뮬레이션 통계에 반영됩니다. 가상 지갑이나 생활비 계산은 없습니다. 1등에 당첨되지 않은 채 노년이 될 수도 있습니다.</div>
+</section>
+</main>
+<aside class="rightcol">
+ <section class="panel"><h2>🏅 등수별 당첨 기록</h2><div class="rank-record" id="rankRecord"></div></section>
+ <section class="panel"><h2>🏆 나의 업적</h2><div id="achievementList" class="rank-record">아직 획득한 업적이 없습니다. 로또 인생을 진행해보세요!</div></section>
+ <section class="panel"><h2>🎱 최근 추첨 결과</h2><div class="lotto-area"><div class="balls" id="drawBalls"><span class="ball gray">?</span><span class="ball gray">?</span><span class="ball gray">?</span><span class="ball gray">?</span><span class="ball gray">?</span><span class="ball gray">?</span><span class="ball red">+</span></div><div class="result" id="drawResult">시뮬레이션을 시작하면 추첨 결과가 표시됩니다.</div></div></section>
+ <section class="panel"><h2>📜 시뮬레이션 기록</h2><div class="log" id="log"></div><button id="resetLifeButton" type="button" class="btn advance" style="width:100%;margin-top:8px">🗑️ 새 인생 시작</button></section>
+</aside></div>
+<div class="bottom"><section class="panel"><h2>🎯 게임의 목표</h2><div class="day" style="line-height:1.8">오늘부터 시작해 로또를 매주 정해진 개수만큼 구매합니다. 과연 몇 살에 1등에 당첨될까요? 당첨되지 않을 수도 있습니다. 당신의 운은?</div></section><section class="panel"><h2>📊 로또 당첨 확률</h2><div class="day" style="line-height:1.8">1등: 1 / 8,145,060 · <b>20억 원</b><br>2등: 1 / 1,357,510 · <b>7,000만 원</b><br>3등: 약 1 / 35,724 · <b>150만 원</b><br>4등: 약 1 / 733 · <b>5만 원</b><br>5등: 약 1 / 45 · <b>5,000원</b><br><small>※ 게임 내 당첨금은 고정값입니다. 확률·당첨금은 실제 로또와 다를 수 있습니다.</small></div></section></div>
+<div class="footnote">로또 인생 시뮬레이터 · 실제 로또 구매·판매·중개 또는 당첨과 무관한 가상 게임입니다. 구매를 유도하거나 당첨을 보장하지 않으며, 게임 내 확률과 당첨금은 시뮬레이션을 위한 설정값입니다.</div></div>
+<div class="modal" id="shareCardModal" style="z-index:30"><div class="modalbox" style="max-width:520px;text-align:left"><h2 style="text-align:center">📜 로또 인생 결산</h2><div id="shareCardPreview" style="background:linear-gradient(145deg,#202438,#343b55);border:3px solid #f5cc61;padding:16px;color:#f5eddb;box-shadow:4px 4px #10131d"><div style="text-align:center;font-size:12px;color:#f5cc61;letter-spacing:2px">LOTTO LIFE · LIFE RESULT</div><div id="cardName" style="text-align:center;font-size:23px;font-weight:bold;margin:10px 0"></div><div id="cardEnding" style="text-align:center;background:#171b29;padding:10px;margin-bottom:12px;font-size:15px"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:7px"><div style="background:#171b29;padding:9px"><small>최종 나이</small><div id="cardAge" style="font-size:20px;color:#f5cc61"></div></div><div style="background:#171b29;padding:9px"><small>구매 기간</small><div id="cardDuration" style="font-size:17px"></div></div><div style="background:#171b29;padding:9px"><small>총 구매 게임</small><div id="cardTickets" style="font-size:17px"></div></div><div style="background:#171b29;padding:9px"><small>총 구매액</small><div id="cardSpent" style="font-size:17px"></div></div><div style="background:#171b29;padding:9px"><small>총 당첨금</small><div id="cardWinnings" style="font-size:17px;color:#9bd4a7"></div></div><div style="background:#171b29;padding:9px"><small>최종 손익</small><div id="cardNet" style="font-size:17px"></div></div></div><div id="cardRanks" style="margin-top:12px;background:#171b29;padding:10px;line-height:1.7"></div><div style="text-align:center;font-size:10px;color:#aeb5ca;margin-top:12px">가상 시뮬레이션 · 실제 로또 구매/당첨과 무관 · 당첨금 고정값</div></div><div class="actions" style="margin-top:12px"><button class="btn upgrade" onclick="copyResultImage()">📋 결과 이미지 복사</button><button class="btn lotto" onclick="downloadResultCard()">🖼️ 이미지 저장</button></div><button class="btn advance" style="width:100%;margin-top:8px" onclick="closeShareCard()">닫기</button></div></div>
+<div class="modal" id="winModal"><div class="modalbox"><h2 id="modalTitle">당첨!</h2><div id="modalBalls" class="balls"></div><div class="prize" id="modalPrize"></div><div id="modalText"></div><button id="modalContinue" class="btn lotto" onclick="closeModal(true)">계속 살아가기</button></div></div>
+<footer class="site-footer" aria-label="사이트 정보">
+  <span>© <span id="copyrightYear">2026</span> Lotto Life. All rights reserved.</span>
+  <span aria-hidden="true">·</span>
+  <span>문의: <a href="mailto:lottolife7@gmail.com">lottolife7@gmail.com</a></span>
+  <span aria-hidden="true">·</span>
+  <span>본 사이트는 재미를 위한 가상 시뮬레이션이며 실제 로또와 무관합니다.</span>
+</footer>
+<script>
+document.getElementById('copyrightYear').textContent = new Date().getFullYear();
+const today=new Date();const defaultState={name:'',startAge:19,startYear:today.getFullYear(),day:1,weekday:((today.getDay()+6)%7)+1,year:today.getFullYear(),month:today.getMonth()+1,date:today.getDate(),allTickets:0,lottoSpent:0,winnings:0,rankCounts:{1:0,2:0,3:0,4:0,5:0},log:[],lastDraw:null,firstRankAge:{1:null,2:null,3:null},firstJackpotAt:null,achievements:[],lastEvent:'로또를 시작한 첫날. 이 작은 기대가 인생의 어떤 장면으로 이어질까?'};
+let state={...defaultState};
+const weekdays=['월요일','화요일','수요일','목요일','금요일','토요일','일요일'];
+const prizeAmounts={1:2000000000,2:70000000,3:1500000,4:50000,5:5000};let modalLocked=false, modalUnlock=null, modalTimer=null, modalManualOnly=false;
+function fmt(n){return Math.floor(n).toLocaleString('ko-KR')+'원'} function ageAtDay(day){return Number(state.startAge||0)+Math.max(0,Number(state.year||today.getFullYear())-Number(state.startYear||today.getFullYear()))}
+function escapeHTML(value){return String(value??'').replace(/[&<>\"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[ch]))}
+function logMsg(s){state.log.unshift(`${state.year}년 · ${ageAtDay(state.day)}세: ${s}`);state.log=state.log.slice(0,80)}
+function save(){try{localStorage.setItem('lottoLifeSave',JSON.stringify(state))}catch(e){}}
+const achievementDefs=[
+ {id:'first-ticket',name:'첫 구매',desc:'첫 로또 게임 구매',icon:'🎟️',test:s=>s.allTickets>=1},
+ {id:'tickets-100',name:'100게임 도전',desc:'누적 100게임 구매',icon:'🎫',test:s=>s.allTickets>=100},
+ {id:'tickets-1000',name:'천 번의 기대',desc:'누적 1,000게임 구매',icon:'🧾',test:s=>s.allTickets>=1000},
+ {id:'spend-1m',name:'백만 원의 꿈',desc:'누적 구매액 100만 원',icon:'💸',test:s=>s.lottoSpent>=1000000},
+ {id:'spend-10m',name:'로또에 진심',desc:'누적 구매액 1,000만 원',icon:'🤑',test:s=>s.lottoSpent>=10000000},
+ {id:'rank5',name:'소소한 행운',desc:'5등 첫 당첨',icon:'🍀',test:s=>(s.rankCounts?.[5]||0)>=1},
+ {id:'rank4',name:'작은 행운',desc:'4등 첫 당첨',icon:'🌟',test:s=>(s.rankCounts?.[4]||0)>=1},
+ {id:'rank3',name:'뜻밖의 기쁨',desc:'3등 이상 첫 당첨',icon:'🎉',test:s=>(s.rankCounts?.[3]||0)+(s.rankCounts?.[2]||0)+(s.rankCounts?.[1]||0)>=1},
+ {id:'rank2',name:'인생의 반전',desc:'2등 첫 당첨',icon:'💎',test:s=>(s.rankCounts?.[2]||0)>=1},
+ {id:'jackpot',name:'인생 역전',desc:'로또 1등 첫 당첨',icon:'👑',test:s=>(s.rankCounts?.[1]||0)>=1},
+ {id:'jackpot2',name:'두 번의 기적',desc:'1등 2회 이상',icon:'🔱',test:s=>(s.rankCounts?.[1]||0)>=2},
+ {id:'age80-nojackpot',name:'끝까지 꿈꾸다',desc:'80세까지 1등 미당첨',icon:'👴',test:s=>ageAtDay(s.day)>=80&&(s.rankCounts?.[1]||0)===0},
+ {id:'age90-nojackpot',name:'한 세기에 가까운 도전',desc:'90세까지 1등 미당첨',icon:'🧓',test:s=>ageAtDay(s.day)>=90&&(s.rankCounts?.[1]||0)===0},
+ {id:'net-positive',name:'기대 이상의 인생',desc:'누적 손익 흑자',icon:'📈',test:s=>s.winnings>s.lottoSpent},
+ {id:'net-10m-loss',name:'로또와 함께한 세월',desc:'누적 손익 -1,000만 원 이하',icon:'🥲',test:s=>s.winnings-s.lottoSpent<=-10000000}
+];
+function checkAchievements(showPopup=false){
+ state.achievements=state.achievements||[];const newly=[];
+ for(const a of achievementDefs){if(!state.achievements.includes(a.id)&&a.test(state)){state.achievements.push(a.id);newly.push(a);logMsg(`🏆 업적 획득: ${a.name}`)}}
+ if(newly.length&&showPopup){say(`업적 획득! ${newly.map(a=>a.name).join(', ')}`);alert(`🏆 업적 획득!\n\n${newly.map(a=>`${a.icon} ${a.name}\n${a.desc}`).join('\n\n')}`)}
+ return newly;
+}
+function renderAchievements(){const unlocked=new Set(state.achievements||[]);const box=document.getElementById('achievementList');if(!box)return;box.innerHTML=achievementDefs.map(a=>`<div style="display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px dotted #50566c;opacity:${unlocked.has(a.id)?1:.48}"><span>${unlocked.has(a.id)?a.icon:'🔒'}</span><div><b>${unlocked.has(a.id)?escapeHTML(a.name):'???'}</b><div style="font-size:12px">${unlocked.has(a.id)?escapeHTML(a.desc):'조건을 달성하면 공개됩니다.'}</div></div></div>`).join('')}
+function lifeTitle(){const r=state.rankCounts||{};const age=ageAtDay(state.day);if((r[1]||0)>=3)return '👑 로또 전설';if((r[1]||0)>=1)return '💎 인생 역전의 주인공';if((r[2]||0)>=3)return '✨ 2등 단골';if((r[2]||0)>=1)return '🍀 아슬아슬한 행운';if((r[3]||0)>=1)return '🎉 행운을 맛본 사람';if((r[4]||0)+(r[5]||0)>=20)return '🎟️ 꾸준한 도전자';if(age>=80)return '🌅 끝까지 꿈꾼 사람';if(state.allTickets>=1000)return '🧾 로또에 진심인 사람';if(state.allTickets>=100)return '🍀 행운을 기다리는 사람';return '🌱 평범한 로또 도전자'}
+function eventNews(period,counts,total,games){const ranks=[1,2,3,4,5].map(rank=>`${rank}등 ${counts[rank]||0}회`).join(' · ');const net=total-games*1000;let headline='이번 기간에는 아쉽게도 당첨이 없었어요.';if(counts[1])headline=`🎊 대박! ${period} 1등 ${counts[1]}회 당첨!`;else if(counts[2])headline=`✨ 놀라운 행운! ${period} 2등 ${counts[2]}회 당첨!`;else if(counts[3])headline=`🎉 축하합니다! ${period} 3등 ${counts[3]}회 당첨!`;else if(counts[4]||counts[5])headline='🍀 작은 행운이 찾아왔어요!';return `${headline}\n\n${period} 기록\n${ranks}\n구매 ${games.toLocaleString('ko-KR')}게임 · 구매액 ${fmt(games*1000)}\n당첨금 ${fmt(total)} · 이번 기간 손익 ${(net>0?'+':'')+fmt(net)}`}
+function endingLine(){const r=state.rankCounts||{};if(r[1]>=1)return `최고의 순간: ${state.firstJackpotAt||`${state.firstRankAge?.[1]||'?'}살에 첫 1등`}. ${r[1]}번의 1등을 경험한 인생!`;if(r[2]>=1)return `2등 ${r[2]}회라는 놀라운 행운을 경험했지만, 끝내 1등은 만나지 못한 인생.`;if(r[3]>=1)return `3등 ${r[3]}회. 작지만 분명한 행운의 순간들이 있었던 인생.`;if(state.winnings>0)return `총 ${fmt(state.winnings)}의 당첨을 경험했지만 1등은 끝내 만나지 못한 인생.`;return `${ageAtDay(state.day)}세까지 ${state.allTickets.toLocaleString('ko-KR')}게임을 구매했지만 1등은 끝내 오지 않았습니다. 로또와 함께한 기대의 세월.`}
+const sceneThemes=[
+ {id:'meadow',name:'초록 들판',emoji:'🌿'},
+ {id:'night',name:'별빛이 쏟아지는 밤',emoji:'🌙'},
+ {id:'ocean',name:'푸른 바다',emoji:'🌊'},
+ {id:'mountain',name:'깊은 산속',emoji:'🏔️'},
+ {id:'city',name:'반짝이는 도시의 밤',emoji:'🌃'},
+ {id:'space',name:'끝없는 우주',emoji:'🚀'},
+ {id:'sunset',name:'노을 지는 바다',emoji:'🌅'},
+ {id:'forest',name:'신비로운 숲',emoji:'🌲'}
+];
+function applySceneTheme(){
+ const scene=document.getElementById('scene');if(!scene)return;
+ const theme=sceneThemes[((Number(state.sceneIndex)||0)%sceneThemes.length+sceneThemes.length)%sceneThemes.length];
+ scene.classList.remove(...sceneThemes.map(t=>'theme-'+t.id));scene.classList.add('theme-'+theme.id);
+ const tag=document.getElementById('sceneThemeTag');if(tag)tag.textContent=`${theme.emoji} ${theme.name}`;
+}
+function render(){
+ const age=ageAtDay(state.day),elapsedDays=Math.max(0,state.day-1),years=Math.floor(elapsedDays/365),weeks=Math.floor((elapsedDays%365)/7);
+ document.getElementById('ageDisplay').textContent=`${age}세`;
+ const dateText=`${state.year}년 ${state.month}월 ${state.date}일 ${weekdays[state.weekday-1]}`;document.getElementById('dateBadge').textContent=`${age}세 · ${dateText}`;document.getElementById('simDateDisplay').textContent=`${state.year}년`;
+ document.getElementById('elapsedDisplay').textContent=`${elapsedDays.toLocaleString('ko-KR')}일 (${years}년 ${weeks}주)`;
+ document.getElementById('gameTitle').textContent='로또 인생';document.getElementById('lifeTitle').textContent=`${state.name||'플레이어'} · ${lifeTitle()}`;applySceneTheme();
+ const ch=document.getElementById('character');ch.classList.remove('age-19','age-40','age-60','age-80');ch.classList.add(age>=80?'age-80':age>=60?'age-60':age>=40?'age-40':'age-19');
+ document.getElementById('ticketCount').textContent=`${state.allTickets.toLocaleString('ko-KR')}게임`;
+ document.getElementById('lottoSpent').textContent=fmt(state.lottoSpent);
+ document.getElementById('winnings').textContent=fmt(state.winnings);
+ const net=state.winnings-state.lottoSpent,netEl=document.getElementById('netResult');netEl.textContent=(net>0?'+':'')+fmt(net);netEl.style.color=net<0?'#ef9aa7':'#a9e3b2';
+ state.rankCounts=state.rankCounts||{1:0,2:0,3:0,4:0,5:0};state.firstRankAge=state.firstRankAge||{1:null,2:null,3:null};
+ document.getElementById('rankRecord').innerHTML=[1,2,3,4,5].map(r=>`<div>${r}등 당첨: <b>${state.rankCounts[r]||0}회</b>${r<=3?` · 첫 당첨 ${state.firstRankAge[r]===null?'없음':state.firstRankAge[r]+'살'}`:''}</div>`).join('');
+ const topRank=[1,2,3,4,5].find(r=>(state.rankCounts[r]||0)>0);document.getElementById('highestRank').textContent=topRank?`${topRank}등 ${state.rankCounts[topRank]}회`:'아직 없음';document.getElementById('lifeNewsText').textContent=state.lastEvent||'로또를 시작한 첫날. 이 작은 기대가 인생의 어떤 장면으로 이어질까?';
+ document.getElementById('log').innerHTML=state.log.map(x=>`<div>${escapeHTML(x)}</div>`).join('');
+ checkAchievements(false);renderAchievements();
+ save();
+}
+function randomIntInclusive(min,max){if(window.crypto&&crypto.getRandomValues){const range=max-min+1,limit=Math.floor(0x100000000/range)*range;let x;do{x=crypto.getRandomValues(new Uint32Array(1))[0]}while(x>=limit);return min+(x%range)}return min+Math.floor(Math.random()*(max-min+1))}
+function randomNums(){let a=[];while(a.length<6){let n=randomIntInclusive(1,45);if(!a.includes(n))a.push(n)}return a.sort((x,y)=>x-y)}
+function say(t){const story=document.getElementById('lifeNewsText');if(story)story.textContent=t}
+function daysInMonth(m,y){return new Date(y,m,0).getDate()}
+function advanceFastCalendarDay(){state.day++;state.weekday=state.weekday%7+1;state.date++;if(state.date>daysInMonth(state.month,state.year)){state.date=1;state.month++;if(state.month>12){state.month=1;state.year++}}}
+function simulateLottoDraw(tickets){
+ let winning=randomNums(),bonus;do{bonus=randomIntInclusive(1,45)}while(winning.includes(bonus));
+ const prizes={1:0,2:0,3:0,4:0,5:0},winningTickets=[];let totalPrize=0;
+ for(const ticket of tickets){const match=ticket.filter(n=>winning.includes(n)).length;let rank=0;
+  if(match===6)rank=1;else if(match===5&&ticket.includes(bonus))rank=2;else if(match===5)rank=3;else if(match===4)rank=4;else if(match===3)rank=5;
+  if(rank){prizes[rank]++;totalPrize+=prizeAmounts[rank];if(rank<=3)winningTickets.push({rank,ticket:[...ticket],match});}
+ }
+ return {prizes,totalPrize,best:winningTickets.length?Math.min(...winningTickets.map(t=>t.rank)):0,winning,bonus,winningTickets};
+}
+let fastProgressRunning=false;
+async function fastForward(days){
+ if(fastProgressRunning||document.getElementById('winModal').classList.contains('show'))return;
+ fastProgressRunning=true;
+ clearTimeout(modalTimer);modalLocked=false;modalManualOnly=false;modalUnlock=null;
+ const ticketSetting=Math.max(1,Math.min(100,Number(document.getElementById('fastTickets')?.value||10)));
+ const weeks=Math.floor(days/7),extraDays=days%7,fastStartDay=state.day;
+ const rankTotals={1:0,2:0,3:0,4:0,5:0};
+ let totalPrize=0,totalSpentTickets=0,firstJackpotWeek=null;
+ const fastBigWins=[];
+ // 한 번의 빠른 진행을 시작할 때 모든 주차를 독립적으로 계산하고, 각 주차의 티켓/추첨/결과를 기록한다.
+ // 당첨 확인 모달로 중간에 멈추거나 계속 버튼이 다음 주 추첨을 다시 호출하지 않는다.
+ try{
+  for(let w=0;w<weeks;w++){
+   const tickets=Array.from({length:ticketSetting},()=>randomNums());
+   totalSpentTickets+=tickets.length;
+   state.allTickets+=tickets.length;
+   state.lottoSpent+=tickets.length*1000;
+   const outcome=simulateLottoDraw(tickets);
+   totalPrize+=outcome.totalPrize;
+   for(const r of Object.keys(rankTotals)){rankTotals[r]+=outcome.prizes[r]||0;state.rankCounts[r]=(state.rankCounts[r]||0)+(outcome.prizes[r]||0);}
+   state.firstRankAge=state.firstRankAge||{1:null,2:null,3:null};
+   for(const r of [1,2,3])if(outcome.prizes[r]&&state.firstRankAge[r]===null)state.firstRankAge[r]=ageAtDay(fastStartDay+(w+1)*7);
+   if(outcome.prizes[1]&&firstJackpotWeek===null)firstJackpotWeek=w+1;
+   if(outcome.winningTickets.length){
+    fastBigWins.push({week:w+1,winning:outcome.winning,bonus:outcome.bonus,entries:outcome.winningTickets});
+   }
+   // 날짜는 실제 게임 시간만 전진시키고, 일반 추첨 로직은 빠른 진행 중 호출하지 않는다.
+   for(let d=0;d<7;d++)advanceFastCalendarDay();
+  }
+  for(let d=0;d<extraDays;d++)advanceFastCalendarDay();
+  // 시뮬레이션 통계에만 누적하며 실제 지갑/생활비 개념은 사용하지 않는다.
+  state.winnings+=totalPrize;
+  const unlockedNow=checkAchievements(false);
+  if(firstJackpotWeek!==null&&!state.firstJackpotAt){
+    state.firstJackpotAt=`${state.firstRankAge[1]}살 (빠른 진행 중 ${firstJackpotWeek}주차)`;
+  }
+  state.fastDays=(state.fastDays||0)+days;const previousScene=Number(state.sceneIndex)||0;let nextScene=randomIntInclusive(0,sceneThemes.length-1);if(sceneThemes.length>1)while(nextScene===previousScene)nextScene=randomIntInclusive(0,sceneThemes.length-1);state.sceneIndex=nextScene;if(rankTotals[1]>0)state.sceneIndex=5;else if(rankTotals[2]>0)state.sceneIndex=4;else if(rankTotals[3]>0)state.sceneIndex=6;
+  const rankSummary=Object.entries(rankTotals).filter(([r,n])=>n>0).map(([r,n])=>`${r}등 ${n}개`).join(' · ')||'당첨 없음';
+  const period=days===28?'1개월간':days===365?'1년간':days===3650?'10년간':`${Math.round(days/365*10)/10}년간`;
+  const virtualSpent=totalSpentTickets*1000;
+  logMsg(`빠른 진행 ${period} 완료 · 가상 로또 ${totalSpentTickets}게임 · 지출 ${fmt(virtualSpent)} · 당첨 ${fmt(totalPrize)}`);
+  state.lastEvent=eventNews(period,rankTotals,totalPrize,totalSpentTickets);
+  document.getElementById('drawResult').textContent=`${period} 결과: ${rankSummary} · 이번 진행 당첨금 ${fmt(totalPrize)} · ${totalSpentTickets}게임 구매`;
+  showFastModal(totalPrize,rankTotals,period,totalSpentTickets,virtualSpent,firstJackpotWeek,fastBigWins,unlockedNow);
+  render();
+ }finally{
+  fastProgressRunning=false;
+ }
+}
+function eventCardForRank(rank,period='',count=1){
+ const data={1:{emoji:'💎',head:'JACKPOT · 인생 최대 사건',title:'인생 역전의 순간!',desc:'당첨의 순간을 기억하세요. 로또 인생의 새로운 장이 열렸습니다.'},2:{emoji:'✨',head:'LUCKY EVENT · 기적의 행운',title:'2등 당첨! 믿기 어려운 순간',desc:'1등과 단 한 끗 차이. 그래도 이 행운은 분명 오래 기억될 거예요.'},3:{emoji:'🎉',head:'LUCKY EVENT · 특별한 날',title:'3등 당첨! 일상에 찾아온 행운',desc:'기다림 끝에 찾아온 반가운 소식. 오늘은 축하할 날입니다.'}};
+ const d=data[rank];if(!d)return '';const suffix=count>1?` · ${count}회 당첨`:'';return `<div class="event-card event-rank-${rank}"><span class="event-emoji">${d.emoji}</span><div class="event-head">${d.head}${period?` · ${period}`:''}</div><div class="event-title">${d.title}${suffix}</div><div class="event-desc">${d.desc}</div></div>`;
+}
+function setModalEventClass(rank){const m=document.getElementById('winModal');m.classList.remove('event-rank-1','event-rank-2','event-rank-3');if(rank>=1&&rank<=3)m.classList.add(`event-rank-${rank}`);}
+function showFastModal(total,counts,period,games=0,spent=0,firstJackpotWeek=null,fastBigWins=[],unlockedNow=[]){
+ // 요약 모달은 당첨 모달의 잠금/대기 상태를 이어받지 않는다.
+ clearTimeout(modalTimer); modalLocked=false; modalManualOnly=false; modalUnlock=null;
+ const continueBtn=document.getElementById('modalContinue'); continueBtn.disabled=false; continueBtn.textContent='계속 살아가기';
+ document.getElementById('modalTitle').textContent=`${period} 로또 시뮬레이션`;
+ document.getElementById('modalBalls').innerHTML='';
+ document.getElementById('modalPrize').textContent=`총 당첨금 ${fmt(total)}`;
+ const rankText=Object.entries(counts).filter(([r,n])=>n>0).map(([r,n])=>`${r}등 ${n}개`).join(' · ')||'당첨 없음';
+ const eventRank=[1,2,3].find(r=>(counts[r]||0)>0)||0;setModalEventClass(eventRank);
+ const jackpotText=(state.firstJackpotAt||firstJackpotWeek!==null)?(state.firstJackpotAt?`첫 1등 당첨: ${state.firstJackpotAt}`:`1등 당첨! ${firstJackpotWeek}주차`):'';
+ const highWinsHtml=fastBigWins.length?`<div style=\"margin-top:12px;text-align:left;max-height:240px;overflow:auto\"><b>🎫 3등 이상 당첨 번호 기록</b>${fastBigWins.map(w=>`<div style=\"border:1px solid #69738c;padding:8px;margin-top:8px;border-radius:6px\"><div style=\"font-size:12px;color:#f5cc61\">${w.week}주차 추첨</div><div class=\"balls\">${w.winning.map(n=>ballHtml(n)).join('')}${ballHtml(w.bonus,'red')}</div>${ticketDetailHtml(w.entries,w.winning,w.bonus)}</div>`).join('')}</div>`:'';document.getElementById('modalText').innerHTML=`${eventRank?eventCardForRank(eventRank,period,counts[eventRank]):''}현재 ${ageAtDay(state.day)}세 · ${games}게임 구매 · 누적 구매액 ${fmt(state.lottoSpent)}<br>${rankText}${jackpotText?`<br>${jackpotText}`:''}${unlockedNow.length?`<br><br>🏆 새 업적: ${unlockedNow.map(a=>a.icon+' '+a.name).join(' · ')}`:''}${highWinsHtml}`;
+ document.getElementById('winModal').classList.add('show');
+}
+
+function ballHtml(n,cls=''){return `<span class="ball ${cls}">${n}</span>`}
+function ticketDetailHtml(entries,win,bonus){if(!entries||!entries.length)return '';return `<div style="margin-top:12px;text-align:left;max-height:230px;overflow:auto">${entries.map((e,i)=>`<div style="border:1px solid #69738c;padding:8px;margin-top:8px;border-radius:6px"><div style="font-size:12px;color:#f5cc61;margin-bottom:4px">${e.rank}등</div><div style="font-size:12px;color:#c5cbe0;margin-bottom:4px">내 번호 ${e.match}개 일치${e.rank===2?' + 보너스번호 일치':''}</div><div class="balls" style="margin:4px 0">${e.ticket.map(n=>ballHtml(n,win.includes(n)?'green':(e.rank===2&&n===bonus?'red':''))).join('')}</div><div style="font-size:12px;color:#c5cbe0">당첨번호 ${win.join(', ')}${e.rank===2?' + 보너스 '+bonus:''}</div></div>`).join('')}</div>`}
+function showModal(rank,counts,win,bonus,winningTickets=[],titleOverride=''){
+ document.getElementById('modalTitle').textContent=titleOverride||(rank===1?'JACKPOT!!':`${rank}등 당첨!`);
+ document.getElementById('modalBalls').innerHTML=win.map(n=>ballHtml(n)).join('')+ballHtml(bonus,'red');
+ let sum=Object.keys(counts).filter(k=>counts[k]).map(k=>`${k}등 ${counts[k]}회`).join(', ');
+ const prizeTotal=Object.entries(counts).reduce((acc,[r,n])=>acc+(Number(r)>0?prizeAmounts[r]*n:0),0);
+ document.getElementById('modalPrize').textContent=`총 당첨금 ${fmt(prizeTotal)} · ${sum}`;
+ setModalEventClass(rank);document.getElementById('modalText').innerHTML=eventCardForRank(rank)+(rank===1?'인생이 바뀌었다! 이제 새로운 목표를 세워보자.':'당첨금이 지갑에 반영되었다. 다음 주도 도전해볼까?')+ticketDetailHtml(winningTickets,win,bonus);
+ document.getElementById('winModal').classList.add('show');
+ lockModalForRank(rank);
+}
+function lockModalForRank(rank){
+ clearTimeout(modalTimer);modalLocked=false;modalManualOnly=false;
+ const btn=document.getElementById('modalContinue');
+ if(rank===3){modalLocked=true;let remaining=3;btn.disabled=true;btn.textContent=`결과 확인 (${remaining})`;modalTimer=setInterval(()=>{remaining--;if(remaining<=0){clearInterval(modalTimer);modalLocked=false;btn.disabled=false;btn.textContent='계속 진행하기'}else btn.textContent=`결과 확인 (${remaining})`},1000)}
+ else if(rank===2){modalLocked=true;let remaining=4;btn.disabled=true;btn.textContent=`결과 확인 (${remaining})`;modalTimer=setInterval(()=>{remaining--;if(remaining<=0){clearInterval(modalTimer);modalLocked=false;btn.disabled=false;btn.textContent='계속 진행하기'}else btn.textContent=`결과 확인 (${remaining})`},1000)}
+ else if(rank===1){modalLocked=true;modalManualOnly=true;btn.disabled=false;btn.textContent='당첨 확인 후 계속하기'}
+ else {btn.disabled=false;btn.textContent='계속 살아가기'}
+}
+function waitForModalContinue(){return new Promise(resolve=>{modalUnlock=resolve})}
+function closeModal(fromButton=false){if(modalLocked){if(!(modalManualOnly&&fromButton))return;}document.getElementById('winModal').classList.remove('show','event-rank-1','event-rank-2','event-rank-3');clearTimeout(modalTimer);modalLocked=false;modalManualOnly=false;if(modalUnlock){const resolve=modalUnlock;modalUnlock=null;resolve()}const btn=document.getElementById('modalContinue');btn.disabled=false;btn.textContent='계속 살아가기'}
+// 모달이 열려 있는 동안 스페이스바 등 키 입력으로 진행을 건너뛰지 못하게 한다.
+document.addEventListener('keydown',e=>{if(document.getElementById('winModal').classList.contains('show')&&(e.code==='Space'||e.key==='Enter')){e.preventDefault();e.stopPropagation();if(modalLocked)return;closeModal()}},true);
+function restartLifeFromScratch(event){
+ if(event){event.preventDefault();event.stopPropagation();}
+ try{localStorage.removeItem('lottoLifeSave');}catch(e){}
+ clearInterval(modalTimer);clearTimeout(modalTimer);modalTimer=null;modalLocked=false;modalManualOnly=false;fastProgressRunning=false;
+ if(modalUnlock){const u=modalUnlock;modalUnlock=null;u();}
+ state={...defaultState,rankCounts:{1:0,2:0,3:0,4:0,5:0},firstRankAge:{1:null,2:null,3:null},achievements:[],log:[]};
+ document.getElementById('winModal').classList.remove('show');document.body.classList.remove('started');
+ document.getElementById('gameWrap').style.display='none';document.getElementById('introScreen').style.display='grid';
+ const input=document.getElementById('playerNameInput');input.value='';const ageInput=document.getElementById('playerAgeInput');if(ageInput)ageInput.value='';input.focus();render();
+}
+function resetGame(){ restartLifeFromScratch(); }
+document.getElementById('resetLifeButton').addEventListener('click',restartLifeFromScratch);
+
+
+function startGame(){const input=document.getElementById('playerNameInput');const ageInput=document.getElementById('playerAgeInput');const name=(input.value||'').trim();const startAge=Math.floor(Number(ageInput.value));if(!name){input.focus();alert('이름 또는 닉네임을 입력해주세요.');return;}if(!Number.isFinite(startAge)||startAge<1||startAge>100){ageInput.focus();alert('시작 나이는 1세부터 100세까지 입력할 수 있습니다.');return;}state.name=name;state.startAge=startAge;state.startYear=state.year;state.day=1;document.body.classList.add('started');document.getElementById('gameWrap').style.display='block';document.getElementById('introScreen').style.display='none';if(!state.log.length)logMsg(`${name}의 로또 인생이 시작됐다.`);render()}
+document.getElementById('playerNameInput').addEventListener('keydown',e=>{if(e.key==='Enter')startGame()});
+
+
+function shareResult(){
+ const age=ageAtDay(state.day),elapsed=Math.max(0,state.day-1),net=state.winnings-state.lottoSpent;
+ const durationYears=Math.floor(elapsed/365),durationMonths=Math.floor((elapsed%365)/30);
+ const rankLine=(rank)=>`${rank}등 ${state.rankCounts?.[rank]||0}회${state.firstRankAge?.[rank]!=null?` (첫 당첨 ${state.firstRankAge[rank]}세)`:''}`;
+ const noJackpot=(state.rankCounts?.[1]||0)===0;
+ const ending=endingLine();
+ document.getElementById('cardName').textContent=`${state.name||'나'} · ${lifeTitle()}`;
+ document.getElementById('cardEnding').textContent=ending;
+ document.getElementById('cardAge').textContent=`${age}세`;
+ document.getElementById('cardDuration').textContent=durationYears?`${durationYears}년 ${durationMonths}개월`:`${durationMonths}개월`;
+ document.getElementById('cardTickets').textContent=`${(state.allTickets||0).toLocaleString('ko-KR')}게임`;
+ document.getElementById('cardSpent').textContent=fmt(state.lottoSpent||0);
+ document.getElementById('cardWinnings').textContent=fmt(state.winnings||0);
+ const netEl=document.getElementById('cardNet');netEl.textContent=(net>0?'+':'')+fmt(net);netEl.style.color=net>=0?'#9bd4a7':'#ef9aa7';
+ document.getElementById('cardRanks').innerHTML=[1,2,3].map(r=>`<div>${rankLine(r)}</div>`).join('')+`<div style="margin-top:5px;color:#aeb5ca">4등 ${state.rankCounts?.[4]||0}회 · 5등 ${state.rankCounts?.[5]||0}회</div>`+((state.achievements||[]).length?`<div style="margin-top:8px;color:#f5cc61">🏆 획득 업적 ${(state.achievements||[]).length}개</div>`:'');
+ document.getElementById('shareCardModal').classList.add('show');
+}
+function closeShareCard(){document.getElementById('shareCardModal').classList.remove('show')}
+function resultShareText(){
+ const age=ageAtDay(state.day),net=state.winnings-state.lottoSpent;
+ return [`🎟️ ${state.name||'나'}의 로또 인생`,`최종 ${age}세 · ${(Math.max(0,state.day-1)).toLocaleString('ko-KR')}일 시뮬레이션`,`총 구매 ${(state.allTickets||0).toLocaleString('ko-KR')}게임 · 구매액 ${fmt(state.lottoSpent)}`,`당첨금 ${fmt(state.winnings)} · 최종 손익 ${(net>0?'+':'')+fmt(net)}`,`1등 ${state.rankCounts?.[1]||0}회 / 2등 ${state.rankCounts?.[2]||0}회 / 3등 ${state.rankCounts?.[3]||0}회`,`첫 1등: ${state.firstRankAge?.[1]!=null?state.firstRankAge[1]+'세':'미당첨'}`,`획득 업적 ${(state.achievements||[]).length}개`,'로또 인생 시뮬레이터 · 가상 결과'].join('\n');
+}
+function saveCanvasImage(canvas){
+ const a=document.createElement('a');a.download='lotto-life-result.png';a.href=canvas.toDataURL('image/png');a.click();
+}
+async function copyResultImage(){
+ const canvas=buildResultCanvas();
+ if(!canvas){alert('결과 이미지를 만드는 데 실패했습니다.');return;}
+ if(!navigator.clipboard?.write||typeof ClipboardItem==='undefined'){
+  saveCanvasImage(canvas);alert('이 브라우저에서는 이미지 클립보드 복사를 지원하지 않아 이미지 파일로 저장했습니다.');return;
+ }
+ try{
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+  if(!blob)throw new Error('PNG 생성 실패');
+  await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);
+  alert('결과 이미지가 클립보드에 복사되었습니다. 원하는 곳에 붙여넣으세요.');
+ }catch(e){
+  saveCanvasImage(canvas);
+  alert('이미지 클립보드 복사가 제한되어 결과 이미지를 파일로 저장했습니다.');
+ }
+}
+function buildResultCanvas(){
+ const canvas=document.createElement('canvas');canvas.width=1000;canvas.height=1200;const c=canvas.getContext('2d');
+ c.fillStyle='#1c2030';c.fillRect(0,0,1000,1200);c.fillStyle='#2b3043';c.fillRect(42,42,916,1116);c.strokeStyle='#f5cc61';c.lineWidth=8;c.strokeRect(42,42,916,1116);
+ c.textAlign='center';c.fillStyle='#f5cc61';c.font='bold 34px sans-serif';c.fillText('로또 인생 · 결과 기록',500,120);
+ c.fillStyle='#f5eddb';c.font='bold 52px sans-serif';c.fillText(`${state.name||'나'}의 로또 인생`,500,205);
+ const age=ageAtDay(state.day),elapsed=Math.max(0,state.day-1),net=state.winnings-state.lottoSpent;
+ const ending=(state.rankCounts?.[1]||0)===0?(age>=70?`${age}세까지 1등 없이 로또 인생을 마쳤습니다.`:'아직 1등의 꿈은 이루어지지 않았습니다.'):`첫 1등 당첨 나이: ${state.firstRankAge?.[1]??age}세!`;
+ c.fillStyle='#171b29';c.fillRect(90,245,820,110);c.fillStyle='#f5eddb';c.font='bold 30px sans-serif';c.fillText(ending,500,310);
+ const items=[['최종 나이',`${age}세`],['구매 기간',`${Math.floor(elapsed/365)}년 ${Math.floor((elapsed%365)/30)}개월`],['총 구매 게임',`${(state.allTickets||0).toLocaleString('ko-KR')}게임`],['총 구매액',fmt(state.lottoSpent)],['총 당첨금',fmt(state.winnings)],['최종 손익',(net>0?'+':'')+fmt(net)]];
+ items.forEach((it,i)=>{let x=90+(i%2)*420,y=390+Math.floor(i/2)*155;c.fillStyle='#171b29';c.fillRect(x,y,390,120);c.fillStyle='#aeb5ca';c.font='26px sans-serif';c.textAlign='left';c.fillText(it[0],x+24,y+38);c.fillStyle=i===5?(net>=0?'#9bd4a7':'#ef9aa7'):'#f5eddb';c.font='bold 36px sans-serif';c.fillText(it[1],x+24,y+88)});
+ c.fillStyle='#171b29';c.fillRect(90,875,820,180);c.textAlign='left';c.fillStyle='#f5cc61';c.font='bold 32px sans-serif';c.fillText('당첨 기록',120,930);c.fillStyle='#f5eddb';c.font='30px sans-serif';c.fillText(`1등 ${state.rankCounts?.[1]||0}회  ·  2등 ${state.rankCounts?.[2]||0}회  ·  3등 ${state.rankCounts?.[3]||0}회`,120,990);c.font='24px sans-serif';c.fillText(`4등 ${state.rankCounts?.[4]||0}회  ·  5등 ${state.rankCounts?.[5]||0}회`,120,1035);
+ c.textAlign='center';c.fillStyle='#aeb5ca';c.font='22px sans-serif';c.fillText('가상 시뮬레이션 · 실제 로또 구매/당첨과 무관 · 당첨금 고정값',500,1110);
+ return canvas;
+}
+function downloadResultCard(){const canvas=buildResultCanvas();if(canvas)saveCanvasImage(canvas)}
+try{let saved=localStorage.getItem('lottoLifeSave');if(saved){let parsed=JSON.parse(saved);state={...defaultState,...parsed,startYear:Number.isFinite(Number(parsed.startYear))?Number(parsed.startYear):(Number(parsed.year||defaultState.year)-Math.floor(Math.max(0,Number(parsed.day||1)-1)/365)),rankCounts:{...defaultState.rankCounts,...(parsed.rankCounts||{})},firstRankAge:{...defaultState.firstRankAge,...(parsed.firstRankAge||{})},achievements:Array.isArray(parsed.achievements)?parsed.achievements:[]}}}catch(e){}
+if(state.name){document.body.classList.add('started');document.getElementById('gameWrap').style.display='block';document.getElementById('introScreen').style.display='none';}else{document.getElementById('introScreen').style.display='grid';document.getElementById('gameWrap').style.display='none';}
+if(!state.log.length&&state.name)logMsg(`${state.name}의 로또 인생이 시작됐다.`);render();
+</script></body></html>
