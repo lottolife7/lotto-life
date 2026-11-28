@@ -187,9 +187,98 @@ h2{font-size:16px;margin:0 0 10px;color:var(--yellow)}.rightcol{display:grid;gap
 .site-footer a{color:#f5cc61;text-decoration:none}.site-footer a:hover{text-decoration:underline}
 body{padding-bottom:58px}
 @media(max-width:520px){.site-footer{font-size:11px;padding:10px 8px;gap:6px}body{padding-bottom:66px}}
+
+/* Mobile result modal: scroll long content while keeping Continue reachable */
+.modal{
+  overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  padding:12px;padding-top:max(12px,env(safe-area-inset-top));
+  padding-bottom:max(12px,env(safe-area-inset-bottom));
+}
+.modalbox{
+  max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);
+  overflow-y:auto;overscroll-behavior:contain;margin:auto;scrollbar-gutter:stable;
+}
+#modalContinue{
+  position:sticky;bottom:0;z-index:3;display:block;background:#b77b49;
+  box-shadow:0 -8px 12px #2b3043;min-height:48px;
+}
+@media(max-width:800px){
+  .modal{padding-left:10px;padding-right:10px}
+  .modalbox{padding:12px;max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px)}
+  #modalContinue{min-height:52px;font-size:16px}
+}
+
+
+/* FINAL RESPONSIVE LAYOUT: scene + simulator side by side on desktop */
+@media (min-width:801px){
+  .grid{
+    display:grid;
+    grid-template-columns:minmax(0,1.15fr) minmax(360px,.85fr);
+    align-items:start;
+    gap:14px;
+  }
+  .grid > main{display:contents}
+  .grid > main > section:first-child{grid-column:1;grid-row:1;min-width:0}
+  .grid > main > section:nth-child(2){
+    grid-column:2;grid-row:1;margin-top:0!important;
+    position:sticky;top:14px;align-self:start;min-width:0;
+  }
+  .grid > .rightcol{
+    grid-column:1 / -1;grid-row:2;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    align-items:start;
+  }
+  .scene{min-height:330px!important}
+}
+@media (max-width:800px){
+  .grid{display:flex;flex-direction:column;gap:12px}
+  .grid > main{display:contents}
+  .grid > main > section:first-child{order:1;margin-top:0!important}
+  .grid > main > section:nth-child(2){order:0;margin-top:0!important;position:static}
+  .grid > .rightcol{order:2;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+  .scene{min-height:250px!important}
+  .scene .character{bottom:96px}
+  .scene-story{padding:8px 10px}
+  .scene-story #lifeNewsText{font-size:13px;line-height:1.45}
+  .actions{gap:8px}
+  .btn{min-height:50px}
+}
+@media (max-width:480px){
+  .scene{min-height:220px!important}
+  .scene .character{bottom:88px;transform:scale(.86);transform-origin:bottom center}
+  .scene-bottom{left:7px;right:7px;bottom:7px}
+  .scene-story{padding:7px 8px}
+  .scene-story .news-kicker{font-size:10px}
+  .scene-story #lifeNewsText{font-size:12px}
+  .grid > main > section:nth-child(2) .day{font-size:13px;line-height:1.5}
+  .grid > main > section:nth-child(2) select{min-height:48px}
+  .grid > main > section:nth-child(2) .actions .btn{min-height:52px;padding:11px 7px}
+}
+
+
+/* ACHIEVEMENTS: equal-height panel with its own scroll area */
+@media (min-width:801px){
+  .grid > .rightcol{align-items:stretch}
+  .grid > .rightcol > .panel{min-height:270px}
+  .grid > .rightcol > .panel:nth-child(2){display:flex;flex-direction:column;min-height:270px}
+  #achievementList{flex:1;min-height:0;max-height:218px;overflow-y:auto;overscroll-behavior:contain;padding-right:7px;scrollbar-width:thin;scrollbar-color:#7885a2 #202438}
+}
+#achievementList::-webkit-scrollbar{width:8px}
+#achievementList::-webkit-scrollbar-track{background:#202438;border-radius:6px}
+#achievementList::-webkit-scrollbar-thumb{background:#7885a2;border:2px solid #202438;border-radius:6px}
+@media (max-width:800px){
+  .grid > .rightcol > .panel{min-height:0}
+  .grid > .rightcol > .panel:nth-child(2){display:flex;flex-direction:column}
+  #achievementList{max-height:260px;overflow-y:auto;overscroll-behavior:contain;padding-right:7px;scrollbar-width:thin;scrollbar-color:#7885a2 #202438}
+}
+
+
+.sound-toggle{font-size:12px;padding:9px 10px;min-height:38px;white-space:nowrap;background:#454d65;border:1px solid #78839e;border-bottom-width:3px}
+.sound-toggle[aria-pressed="true"]{background:#5e9c78;border-color:#9bd4a7}
+@media(max-width:520px){.top{align-items:flex-start}.sound-toggle{font-size:11px;padding:8px 9px}.top .badge{font-size:11px;padding:7px}}
 </style></head><body>
 <div class="intro" id="introScreen"><div class="intro-card"><h1>LOTTO LIFE</h1><p>가상 로또 시뮬레이션을 시작합니다.<br>닉네임과 시작 나이를 설정해주세요.</p><input id="playerNameInput" maxlength="20" placeholder="이름 / 닉네임" autocomplete="nickname"><input id="playerAgeInput" type="number" min="1" max="100" value="" placeholder="시작 나이" aria-label="시작 나이"><button class="btn" onclick="startGame()">시작하기</button></div></div>
-<div class="wrap" id="gameWrap"><header class="top"><div><div class="logo" id="gameTitle">로또 인생</div><div class="sub" id="lifeTitle">🍀 평범한 로또 도전자</div></div><div class="badge" id="dateBadge">19세 · 2026년 11월 27일</div></header>
+<div class="wrap" id="gameWrap"><header class="top"><div><div class="logo" id="gameTitle">로또 인생</div><div class="sub" id="lifeTitle">🍀 평범한 로또 도전자</div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button class="btn advance sound-toggle" id="soundToggle" type="button" onclick="toggleSound()" aria-pressed="false" title="효과음 켜기">🔇 효과음 OFF</button><div class="badge" id="dateBadge">19세 · 2026년 11월 27일</div></div></header>
 <div class="grid"><main>
 <section class="panel">
  <div class="sim-hero">
@@ -210,23 +299,22 @@ body{padding-bottom:58px}
  </div>
  <div class="actions" style="margin-top:10px"><button class="btn advance" onclick="fastForward(28)">📅 1개월 진행</button><button class="btn advance" onclick="fastForward(365)">🗓️ 1년 진행</button></div>
  <div class="actions" style="margin-top:8px"><button class="btn lotto" onclick="fastForward(3650)">⏩ 10년 진행</button><button class="btn upgrade" onclick="shareResult()">🔗 결과 공유하기</button></div>
- <div class="footnote">구매 금액은 시뮬레이션 통계에 반영됩니다. 가상 지갑이나 생활비 계산은 없습니다. 1등에 당첨되지 않은 채 노년이 될 수도 있습니다.</div>
 </section>
 </main>
 <aside class="rightcol">
  <section class="panel"><h2>🏅 등수별 당첨 기록</h2><div class="rank-record" id="rankRecord"></div></section>
  <section class="panel"><h2>🏆 나의 업적</h2><div id="achievementList" class="rank-record">아직 획득한 업적이 없습니다. 로또 인생을 진행해보세요!</div></section>
- <section class="panel"><h2>🎱 최근 추첨 결과</h2><div class="lotto-area"><div class="balls" id="drawBalls"><span class="ball gray">?</span><span class="ball gray">?</span><span class="ball gray">?</span><span class="ball gray">?</span><span class="ball gray">?</span><span class="ball gray">?</span><span class="ball red">+</span></div><div class="result" id="drawResult">시뮬레이션을 시작하면 추첨 결과가 표시됩니다.</div></div></section>
+ 
  <section class="panel"><h2>📜 시뮬레이션 기록</h2><div class="log" id="log"></div><button id="resetLifeButton" type="button" class="btn advance" style="width:100%;margin-top:8px">🗑️ 새 인생 시작</button></section>
 </aside></div>
-<div class="bottom"><section class="panel"><h2>🎯 게임의 목표</h2><div class="day" style="line-height:1.8">오늘부터 시작해 로또를 매주 정해진 개수만큼 구매합니다. 과연 몇 살에 1등에 당첨될까요? 당첨되지 않을 수도 있습니다. 당신의 운은?</div></section><section class="panel"><h2>📊 로또 당첨 확률</h2><div class="day" style="line-height:1.8">1등: 1 / 8,145,060 · <b>20억 원</b><br>2등: 1 / 1,357,510 · <b>7,000만 원</b><br>3등: 약 1 / 35,724 · <b>150만 원</b><br>4등: 약 1 / 733 · <b>5만 원</b><br>5등: 약 1 / 45 · <b>5,000원</b><br><small>※ 게임 내 당첨금은 고정값입니다. 확률·당첨금은 실제 로또와 다를 수 있습니다.</small></div></section></div>
+<div class="bottom"><section class="panel"><h2>🎯 게임의 목표</h2><div class="day" style="line-height:1.8">오늘부터 시작해 로또를 매주 정해진 개수만큼 구매합니다. 과연 몇 살에 1등에 당첨될까요? 당첨되지 않을 수도 있습니다. 당신의 행운은?</div></section><section class="panel"><h2>📊 로또 당첨 확률</h2><div class="day" style="line-height:1.8">1등: 1 / 8,145,060 · <b>20억 원</b><br>2등: 1 / 1,357,510 · <b>7,000만 원</b><br>3등: 약 1 / 35,724 · <b>150만 원</b><br>4등: 약 1 / 733 · <b>5만 원</b><br>5등: 약 1 / 45 · <b>5,000원</b><br><small>※ 게임 내 당첨금은 고정값입니다. 확률·당첨금은 실제 로또와 다를 수 있습니다.</small></div></section></div>
 <div class="footnote">로또 인생 시뮬레이터 · 실제 로또 구매·판매·중개 또는 당첨과 무관한 가상 게임입니다. 구매를 유도하거나 당첨을 보장하지 않으며, 게임 내 확률과 당첨금은 시뮬레이션을 위한 설정값입니다.</div></div>
 <div class="modal" id="shareCardModal" style="z-index:30"><div class="modalbox" style="max-width:520px;text-align:left"><h2 style="text-align:center">📜 로또 인생 결산</h2><div id="shareCardPreview" style="background:linear-gradient(145deg,#202438,#343b55);border:3px solid #f5cc61;padding:16px;color:#f5eddb;box-shadow:4px 4px #10131d"><div style="text-align:center;font-size:12px;color:#f5cc61;letter-spacing:2px">LOTTO LIFE · LIFE RESULT</div><div id="cardName" style="text-align:center;font-size:23px;font-weight:bold;margin:10px 0"></div><div id="cardEnding" style="text-align:center;background:#171b29;padding:10px;margin-bottom:12px;font-size:15px"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:7px"><div style="background:#171b29;padding:9px"><small>최종 나이</small><div id="cardAge" style="font-size:20px;color:#f5cc61"></div></div><div style="background:#171b29;padding:9px"><small>구매 기간</small><div id="cardDuration" style="font-size:17px"></div></div><div style="background:#171b29;padding:9px"><small>총 구매 게임</small><div id="cardTickets" style="font-size:17px"></div></div><div style="background:#171b29;padding:9px"><small>총 구매액</small><div id="cardSpent" style="font-size:17px"></div></div><div style="background:#171b29;padding:9px"><small>총 당첨금</small><div id="cardWinnings" style="font-size:17px;color:#9bd4a7"></div></div><div style="background:#171b29;padding:9px"><small>최종 손익</small><div id="cardNet" style="font-size:17px"></div></div></div><div id="cardRanks" style="margin-top:12px;background:#171b29;padding:10px;line-height:1.7"></div><div style="text-align:center;font-size:10px;color:#aeb5ca;margin-top:12px">가상 시뮬레이션 · 실제 로또 구매/당첨과 무관 · 당첨금 고정값</div></div><div class="actions" style="margin-top:12px"><button class="btn upgrade" onclick="copyResultImage()">📋 결과 이미지 복사</button><button class="btn lotto" onclick="downloadResultCard()">🖼️ 이미지 저장</button></div><button class="btn advance" style="width:100%;margin-top:8px" onclick="closeShareCard()">닫기</button></div></div>
 <div class="modal" id="winModal"><div class="modalbox"><h2 id="modalTitle">당첨!</h2><div id="modalBalls" class="balls"></div><div class="prize" id="modalPrize"></div><div id="modalText"></div><button id="modalContinue" class="btn lotto" onclick="closeModal(true)">계속 살아가기</button></div></div>
 <footer class="site-footer" aria-label="사이트 정보">
   <span>© <span id="copyrightYear">2026</span> Lotto Life. All rights reserved.</span>
   <span aria-hidden="true">·</span>
-  <span>문의: <a href="mailto:lottolife7@gmail.com">lottolife7@gmail.com</a></span>
+  <span>문의: lottolife7@gmail.com</span>
   <span aria-hidden="true">·</span>
   <span>본 사이트는 재미를 위한 가상 시뮬레이션이며 실제 로또와 무관합니다.</span>
 </footer>
@@ -236,6 +324,57 @@ const today=new Date();const defaultState={name:'',startAge:19,startYear:today.g
 let state={...defaultState};
 const weekdays=['월요일','화요일','수요일','목요일','금요일','토요일','일요일'];
 const prizeAmounts={1:2000000000,2:70000000,3:1500000,4:50000,5:5000};let modalLocked=false, modalUnlock=null, modalTimer=null, modalManualOnly=false;
+// 효과음은 외부 파일 없이 Web Audio로 생성하며, 기본값은 꺼짐입니다.
+let soundEnabled = false;
+let soundContext = null;
+function syncSoundButton(){
+ const btn=document.getElementById('soundToggle');
+ if(!btn)return;
+ btn.textContent=soundEnabled?'🔊 효과음 ON':'🔇 효과음 OFF';
+ btn.setAttribute('aria-pressed',String(soundEnabled));
+ btn.title=soundEnabled?'효과음 끄기':'효과음 켜기';
+}
+function toggleSound(){
+ soundEnabled=!soundEnabled;
+ try{localStorage.setItem('lottoLifeSound',soundEnabled?'1':'0')}catch(e){}
+ if(soundEnabled){playTone([523,659],0.09,0.045); }
+ syncSoundButton();
+}
+function playTone(freqs,duration=0.12,volume=0.045,type='sine'){
+ if(!soundEnabled)return;
+ try{
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)return;
+  if(!soundContext)soundContext=new AudioCtx();
+  if(soundContext.state==='suspended')soundContext.resume();
+  const ctx=soundContext, now=ctx.currentTime;
+  freqs.forEach((freq,i)=>{
+   const osc=ctx.createOscillator(), gain=ctx.createGain();
+   const start=now+i*duration*0.82;
+   osc.type=type;osc.frequency.setValueAtTime(freq,start);
+   gain.gain.setValueAtTime(0.0001,start);
+   gain.gain.exponentialRampToValueAtTime(volume,start+0.012);
+   gain.gain.exponentialRampToValueAtTime(0.0001,start+duration);
+   osc.connect(gain);gain.connect(ctx.destination);
+   osc.start(start);osc.stop(start+duration+0.02);
+  });
+ }catch(e){}
+}
+function playGameSound(kind){
+ const sounds={
+  start:()=>playTone([440,554,659],0.10,0.035,'triangle'),
+  small:()=>playTone([660,880],0.10,0.04,'triangle'),
+  rank5:()=>playTone([523,659],0.13,0.045,'triangle'),
+  rank4:()=>playTone([587,740,880],0.14,0.05,'triangle'),
+  rank3:()=>playTone([523,659,784,1046],0.17,0.055,'sine'),
+  rank2:()=>playTone([659,784,988,1318],0.19,0.06,'sine'),
+  rank1:()=>playTone([523,659,784,1046,1318,1568],0.22,0.065,'triangle'),
+  achievement:()=>playTone([784,988,1175],0.13,0.045,'triangle')
+ };
+ (sounds[kind]||(()=>{}))();
+}
+try{soundEnabled=localStorage.getItem('lottoLifeSound')==='1'}catch(e){}
+
 function fmt(n){return Math.floor(n).toLocaleString('ko-KR')+'원'} function ageAtDay(day){return Number(state.startAge||0)+Math.max(0,Number(state.year||today.getFullYear())-Number(state.startYear||today.getFullYear()))}
 function escapeHTML(value){return String(value??'').replace(/[&<>\"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[ch]))}
 function logMsg(s){state.log.unshift(`${state.year}년 · ${ageAtDay(state.day)}세: ${s}`);state.log=state.log.slice(0,80)}
@@ -318,6 +457,7 @@ function simulateLottoDraw(tickets){
 let fastProgressRunning=false;
 async function fastForward(days){
  if(fastProgressRunning||document.getElementById('winModal').classList.contains('show'))return;
+ playGameSound('start');
  fastProgressRunning=true;
  clearTimeout(modalTimer);modalLocked=false;modalManualOnly=false;modalUnlock=null;
  const ticketSetting=Math.max(1,Math.min(100,Number(document.getElementById('fastTickets')?.value||10)));
@@ -349,6 +489,9 @@ async function fastForward(days){
   // 시뮬레이션 통계에만 누적하며 실제 지갑/생활비 개념은 사용하지 않는다.
   state.winnings+=totalPrize;
   const unlockedNow=checkAchievements(false);
+  const bestRank=[1,2,3,4,5].find(r=>(rankTotals[r]||0)>0);
+  if(bestRank)playGameSound(`rank${bestRank}`);else if(unlockedNow.length)playGameSound('achievement');
+  if(unlockedNow.length)playGameSound('achievement');
   if(firstJackpotWeek!==null&&!state.firstJackpotAt){
     state.firstJackpotAt=`${state.firstRankAge[1]}살 (빠른 진행 중 ${firstJackpotWeek}주차)`;
   }
@@ -358,7 +501,7 @@ async function fastForward(days){
   const virtualSpent=totalSpentTickets*1000;
   logMsg(`빠른 진행 ${period} 완료 · 가상 로또 ${totalSpentTickets}게임 · 지출 ${fmt(virtualSpent)} · 당첨 ${fmt(totalPrize)}`);
   state.lastEvent=eventNews(period,rankTotals,totalPrize,totalSpentTickets);
-  document.getElementById('drawResult').textContent=`${period} 결과: ${rankSummary} · 이번 진행 당첨금 ${fmt(totalPrize)} · ${totalSpentTickets}게임 구매`;
+  const drawResult=document.getElementById('drawResult'); if(drawResult) drawResult.textContent=`${period} 결과: ${rankSummary} · 이번 진행 당첨금 ${fmt(totalPrize)} · ${totalSpentTickets}게임 구매`;
   showFastModal(totalPrize,rankTotals,period,totalSpentTickets,virtualSpent,firstJackpotWeek,fastBigWins,unlockedNow);
   render();
  }finally{
@@ -387,6 +530,7 @@ function showFastModal(total,counts,period,games=0,spent=0,firstJackpotWeek=null
 function ballHtml(n,cls=''){return `<span class="ball ${cls}">${n}</span>`}
 function ticketDetailHtml(entries,win,bonus){if(!entries||!entries.length)return '';return `<div style="margin-top:12px;text-align:left;max-height:230px;overflow:auto">${entries.map((e,i)=>`<div style="border:1px solid #69738c;padding:8px;margin-top:8px;border-radius:6px"><div style="font-size:12px;color:#f5cc61;margin-bottom:4px">${e.rank}등</div><div style="font-size:12px;color:#c5cbe0;margin-bottom:4px">내 번호 ${e.match}개 일치${e.rank===2?' + 보너스번호 일치':''}</div><div class="balls" style="margin:4px 0">${e.ticket.map(n=>ballHtml(n,win.includes(n)?'green':(e.rank===2&&n===bonus?'red':''))).join('')}</div><div style="font-size:12px;color:#c5cbe0">당첨번호 ${win.join(', ')}${e.rank===2?' + 보너스 '+bonus:''}</div></div>`).join('')}</div>`}
 function showModal(rank,counts,win,bonus,winningTickets=[],titleOverride=''){
+ if(rank>=1&&rank<=5)playGameSound(`rank${rank}`);
  document.getElementById('modalTitle').textContent=titleOverride||(rank===1?'JACKPOT!!':`${rank}등 당첨!`);
  document.getElementById('modalBalls').innerHTML=win.map(n=>ballHtml(n)).join('')+ballHtml(bonus,'red');
  let sum=Object.keys(counts).filter(k=>counts[k]).map(k=>`${k}등 ${counts[k]}회`).join(', ');
@@ -454,18 +598,33 @@ function saveCanvasImage(canvas){
 async function copyResultImage(){
  const canvas=buildResultCanvas();
  if(!canvas){alert('결과 이미지를 만드는 데 실패했습니다.');return;}
- if(!navigator.clipboard?.write||typeof ClipboardItem==='undefined'){
-  saveCanvasImage(canvas);alert('이 브라우저에서는 이미지 클립보드 복사를 지원하지 않아 이미지 파일로 저장했습니다.');return;
- }
+ const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+ if(!blob){alert('결과 이미지를 만드는 데 실패했습니다.');return;}
+ // 보안 컨텍스트(HTTPS 등)에서는 PNG 이미지 자체를 클립보드에 기록
  try{
-  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
-  if(!blob)throw new Error('PNG 생성 실패');
-  await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);
-  alert('결과 이미지가 클립보드에 복사되었습니다. 원하는 곳에 붙여넣으세요.');
- }catch(e){
-  saveCanvasImage(canvas);
-  alert('이미지 클립보드 복사가 제한되어 결과 이미지를 파일로 저장했습니다.');
- }
+  if(navigator.clipboard?.write&&typeof ClipboardItem!=='undefined'){
+   await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);
+   alert('결과 이미지가 클립보드에 복사되었습니다. 원하는 곳에 Ctrl+V로 붙여넣으세요.');
+   return;
+  }
+ }catch(e){/* 브라우저 권한 또는 보안 정책으로 이미지 쓰기가 거부된 경우 */}
+ // 일부 로컬 브라우저는 이미지가 포함된 HTML 복사를 허용함
+ try{
+  const dataUrl=canvas.toDataURL('image/png');
+  const holder=document.createElement('div');
+  holder.contentEditable='true';
+  holder.style.cssText='position:fixed;left:-10000px;top:0;width:520px;background:#fff;';
+  const img=document.createElement('img');
+  img.src=dataUrl;img.alt='';img.width=500;img.style.cssText='display:block;width:500px;height:auto;';
+  holder.appendChild(img);document.body.appendChild(holder);
+  const range=document.createRange();range.selectNodeContents(holder);
+  const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
+  holder.focus();
+  const copied=document.execCommand('copy');
+  selection.removeAllRanges();holder.remove();
+  if(copied){alert('결과 이미지 복사를 요청했습니다. 붙여넣기로 확인해주세요.');return;}
+ }catch(e){/* 로컬 파일의 이미지 클립보드 복사가 차단된 경우 */}
+ alert('이 브라우저는 내 컴퓨터에서 직접 연 HTML(file://)의 이미지 클립보드 복사를 차단했습니다. 텍스트는 복사하지 않았습니다. 이미지 복사를 확실히 사용하려면 HTTPS로 실행한 페이지에서 눌러주세요.');
 }
 function buildResultCanvas(){
  const canvas=document.createElement('canvas');canvas.width=1000;canvas.height=1200;const c=canvas.getContext('2d');
