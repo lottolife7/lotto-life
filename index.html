@@ -183,9 +183,8 @@ h2{font-size:16px;margin:0 0 10px;color:var(--yellow)}.rightcol{display:grid;gap
 @media(max-width:700px){.scene{min-height:330px!important}.scene-story{padding:9px 10px}.scene-story #lifeNewsText{font-size:13px}.scene .character{bottom:116px;left:48%}}
 
 
-/* Keep the result-sharing dialog above the fixed footer; keep its close action reachable while scrolling. */
+/* Keep the result-sharing dialog above the fixed footer. The close button stays in normal document flow at the end of the dialog. */
 #shareCardModal{z-index:50}
-#shareCardModal .modalbox>button:last-child{position:sticky;bottom:0;z-index:2;box-shadow:0 -8px 12px #2b3043}
 .site-footer{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;background:rgba(20,24,37,.96);border-top:1px solid #414961;color:#aeb5ca;font-size:12px;text-align:center;backdrop-filter:blur(8px)}
 .site-footer a{color:#f5cc61;text-decoration:none}.site-footer a:hover{text-decoration:underline}
 body{padding-bottom:58px}
@@ -194,7 +193,7 @@ body{padding-bottom:58px}
 /* Keep the win-result dialog above the fixed footer on every screen size. */
 #winModal{z-index:50}
 
-/* Mobile result modal: scroll long content while keeping Continue reachable */
+/* Result dialogs scroll naturally; action buttons appear at the end of the content. */
 .modal{
   overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
   padding:12px;padding-top:max(12px,env(safe-area-inset-top));
@@ -205,8 +204,7 @@ body{padding-bottom:58px}
   overflow-y:auto;overscroll-behavior:contain;margin:auto;scrollbar-gutter:stable;
 }
 #modalContinue{
-  position:sticky;bottom:0;z-index:3;display:block;background:#b77b49;
-  box-shadow:0 -8px 12px #2b3043;min-height:48px;
+  display:block;background:#b77b49;min-height:48px;
 }
 @media(max-width:800px){
   .modal{padding-left:10px;padding-right:10px}
