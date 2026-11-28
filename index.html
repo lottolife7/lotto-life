@@ -198,6 +198,9 @@ h2{font-size:16px;margin:0 0 10px;color:var(--yellow)}.rightcol{display:grid;gap
 @media(max-width:700px){.scene{min-height:330px!important}.scene-story{padding:9px 10px}.scene-story #lifeNewsText{font-size:13px}.scene .character{bottom:116px;left:48%}}
 
 
+/* Hide the fixed footer on the intro screen so it cannot cover the start button. It returns after the game starts. */
+body:not(.started) .site-footer{display:none!important}
+
 /* Keep the result-sharing dialog above the fixed footer. The close button stays in normal document flow at the end of the dialog. */
 #shareCardModal{z-index:50}
 .site-footer{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;background:rgba(20,24,37,.96);border-top:1px solid #414961;color:#aeb5ca;font-size:12px;text-align:center;backdrop-filter:blur(8px)}
