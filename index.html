@@ -205,25 +205,56 @@ body{padding-bottom:0}
   #achievementList,#bigWinHistory{max-height:220px}
 }
 
-/* Mobile result modal: scroll long content while keeping Continue reachable */
+
+/* Mobile result modal: 자연스러운 스크롤 */
 .modal{
-  overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
-  padding:12px;padding-top:max(12px,env(safe-area-inset-top));
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+  padding:12px;
+  padding-top:max(12px,env(safe-area-inset-top));
   padding-bottom:max(12px,env(safe-area-inset-bottom));
 }
+
 .modalbox{
-  max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);
-  overflow-y:auto;overscroll-behavior:contain;margin:auto;scrollbar-gutter:stable;
+  max-height:calc(100vh - 24px);
+  max-height:calc(100dvh - 24px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  margin:auto;
+  scrollbar-gutter:stable;
 }
+
+/* 계속 살아가기 버튼은 맨 마지막에 자연스럽게 배치 */
 #modalContinue{
-  position:sticky;bottom:0;z-index:3;display:block;background:#b77b49;
-  box-shadow:0 -8px 12px #2b3043;min-height:48px;
+  position:static;
+  display:block;
+  width:100%;
+  background:#b77b49;
+  box-shadow:none;
+  min-height:48px;
+  margin-top:12px;
 }
+
 @media(max-width:800px){
-  .modal{padding-left:10px;padding-right:10px}
-  .modalbox{padding:12px;max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px)}
-  #modalContinue{min-height:52px;font-size:16px}
+  .modal{
+    padding-left:10px;
+    padding-right:10px;
+  }
+
+  .modalbox{
+    padding:12px;
+    max-height:calc(100vh - 20px);
+    max-height:calc(100dvh - 20px);
+  }
+
+  #modalContinue{
+    position:static;
+    min-height:52px;
+    font-size:16px;
+  }
 }
+
 
 </style></head><body>
 <div class="intro" id="introScreen"><div class="intro-card"><h1>LOTTO LIFE</h1><p>가상 로또 시뮬레이션을 시작합니다.<br>닉네임과 시작 나이를 설정해주세요.</p><input id="playerNameInput" maxlength="20" placeholder="이름 / 닉네임" autocomplete="nickname"><input id="playerAgeInput" type="number" min="1" max="100" value="" placeholder="시작 나이" aria-label="시작 나이"><button class="btn" onclick="startGame()">시작하기</button></div></div>
