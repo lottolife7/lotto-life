@@ -7,8 +7,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Galmuri11&display=swap');
 :root{--ink:#24263a;--cream:#f5eddb;--mint:#9bd4a7;--yellow:#f5cc61;--pink:#e98b9e;--blue:#78a9d8}
 *{box-sizing:border-box}body{margin:0;background:#1c2030;color:var(--cream);font-family:'Galmuri11',monospace;font-size:17px;image-rendering:pixelated}
-.wrap{max-width:1180px;margin:auto;padding:18px}#gameWrap{display:none}body.started #gameWrap{display:block}body.started .intro{display:none}.intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#1c2030;padding:20px}.intro-card{width:min(500px,100%);background:#2b3043;border:4px solid var(--yellow);box-shadow:8px 8px #10131d;padding:24px;text-align:center}.intro-card h1{font-family:'Press Start 2P';font-size:clamp(16px,4vw,24px);line-height:1.8;color:var(--yellow)}.intro-card p{color:#c5cbe0;line-height:1.7}.intro-card input{width:100%;padding:12px;font:inherit;background:#202438;color:#fff;border:2px solid #65708a;margin:12px 0}.intro-card .btn{width:100%;background:#5e9c78}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.logo{font-family:'Press Start 2P';font-size:clamp(14px,2.5vw,22px);color:var(--yellow);line-height:1.7}.sub{color:#b5bacb;font-size:14px}.badge{border:2px solid #58617a;padding:8px 10px;background:#282d40;font-size:13px}
-.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:14px}.panel{border:3px solid #4a5169;background:#2b3043;box-shadow:5px 5px 0 #10131d;padding:12px}.scene{position:relative;overflow:hidden;min-height:360px;border:4px solid #34364b;background:#a9c5ce}.scene svg{width:100%;height:100%;position:absolute;inset:0}.scene-label{position:absolute;left:10px;top:10px;background:#202438dd;padding:7px 9px;font-size:13px;border:2px solid #525a74}.scene-bottom{position:absolute;bottom:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:end}.bubble{background:#f5eddb;color:#25263b;border:3px solid #25263b;padding:8px;max-width:65%;font-size:14px;box-shadow:3px 3px #7b7e91}.character{position:absolute;bottom:54px;left:48%;width:44px;height:76px;transition:left .5s;filter:drop-shadow(3px 3px #333)}.character .head{width:30px;height:26px;background:#f2c49d;margin:auto;border:3px solid #202438;position:relative;transition:all .4s}.character .wrinkle{position:absolute;display:none;left:3px;right:3px;top:14px;height:2px;background:#a87968;box-shadow:0 4px #a87968}.character .body,.character .hair{transition:all .4s}.character.age-40 .hair{background:#71665e}.character.age-60 .hair{background:#aaa9a4}.character.age-60 .head{background:#dcae91}.character.age-60 .wrinkle{display:block}.character.age-60 .body{background:#777f91}.character.age-80 .hair{background:#e2e0d8}.character.age-80 .head{background:#c99e87}.character.age-80 .body{background:#77717f}.character.age-80{transform:scale(.96);filter:grayscale(.18) drop-shadow(3px 3px #333)}.character .hair{position:absolute;top:-4px;left:-3px;width:30px;height:10px;background:#49352c}.character .body{width:34px;height:34px;background:#638bc5;border:3px solid #202438;margin:auto}.character .legs{display:flex;justify-content:center;gap:4px}.character .legs i{display:block;width:12px;height:16px;background:#34456b;border:2px solid #202438}
+.wrap{max-width:1440px;margin:auto;padding:18px}#gameWrap{display:none}body.started #gameWrap{display:block}body.started .intro{display:none}.intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#1c2030;padding:20px}.intro-card{width:min(500px,100%);background:#2b3043;border:4px solid var(--yellow);box-shadow:8px 8px #10131d;padding:24px;text-align:center}.intro-card h1{font-family:'Press Start 2P';font-size:clamp(16px,4vw,24px);line-height:1.8;color:var(--yellow)}.intro-card p{color:#c5cbe0;line-height:1.7}.intro-card input{width:100%;padding:12px;font:inherit;background:#202438;color:#fff;border:2px solid #65708a;margin:12px 0}.intro-card .btn{width:100%;background:#5e9c78}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.logo{font-family:'Press Start 2P';font-size:clamp(14px,2.5vw,22px);color:var(--yellow);line-height:1.7}.sub{color:#b5bacb;font-size:14px}.badge{border:2px solid #58617a;padding:8px 10px;background:#282d40;font-size:13px}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(360px,.9fr);gap:16px;align-items:start}.panel{border:3px solid #4a5169;background:#2b3043;box-shadow:5px 5px 0 #10131d;padding:12px}.scene{position:relative;overflow:hidden;min-height:360px;border:4px solid #34364b;background:#a9c5ce}.scene svg{width:100%;height:100%;position:absolute;inset:0}.scene-label{position:absolute;left:10px;top:10px;background:#202438dd;padding:7px 9px;font-size:13px;border:2px solid #525a74}.scene-bottom{position:absolute;bottom:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:end}.bubble{background:#f5eddb;color:#25263b;border:3px solid #25263b;padding:8px;max-width:65%;font-size:14px;box-shadow:3px 3px #7b7e91}.character{position:absolute;bottom:54px;left:48%;width:44px;height:76px;transition:left .5s;filter:drop-shadow(3px 3px #333)}.character .head{width:30px;height:26px;background:#f2c49d;margin:auto;border:3px solid #202438;position:relative;transition:all .4s}.character .wrinkle{position:absolute;display:none;left:3px;right:3px;top:14px;height:2px;background:#a87968;box-shadow:0 4px #a87968}.character .body,.character .hair{transition:all .4s}.character.age-40 .hair{background:#71665e}.character.age-60 .hair{background:#aaa9a4}.character.age-60 .head{background:#dcae91}.character.age-60 .wrinkle{display:block}.character.age-60 .body{background:#777f91}.character.age-80 .hair{background:#e2e0d8}.character.age-80 .head{background:#c99e87}.character.age-80 .body{background:#77717f}.character.age-80{transform:scale(.96);filter:grayscale(.18) drop-shadow(3px 3px #333)}.character .hair{position:absolute;top:-4px;left:-3px;width:30px;height:10px;background:#49352c}.character .body{width:34px;height:34px;background:#638bc5;border:3px solid #202438;margin:auto}.character .legs{display:flex;justify-content:center;gap:4px}.character .legs i{display:block;width:12px;height:16px;background:#34456b;border:2px solid #202438}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.stat{background:#202438;padding:9px;border:2px solid #4a5169}.stat small{display:block;color:#aeb5ca;font-size:12px;margin-bottom:6px}.stat strong{font-size:18px}.meter{height:7px;background:#444b60;margin-top:7px}.meter span{display:block;height:100%;background:var(--mint)}
 h2{font-size:16px;margin:0 0 10px;color:var(--yellow)}.rightcol{display:grid;gap:14px;align-content:start}.money{font-size:28px;color:#a9e3b2;font-weight:bold}.day{color:#c5cbe0}.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.btn{cursor:pointer;border:0;border-bottom:4px solid #121522;background:#586a88;color:#fff;padding:12px 9px;font:inherit;font-size:15px;transition:transform .08s}.btn:hover{filter:brightness(1.15)}.btn:active{transform:translateY(3px);border-bottom-width:1px}.btn.work{background:#5e9c78}.btn.rest{background:#7279aa}.btn.food{background:#c08c50}.btn.lotto{background:#b77b49}.btn.advance{background:#777a8c}.btn.upgrade{background:#a66d9c}.lotto-area{background:#202438;padding:10px;border:2px dashed #65708a}.balls{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px 0}.ball{border-radius:50%;width:34px;height:34px;display:grid;place-items:center;background:#f5cc61;color:#29263a;font-weight:bold;border:2px solid #29263a;box-shadow:2px 2px #111}.ball.blue{background:#7eb5df}.ball.red{background:#ec8c8c}.ball.gray{background:#d4d6dd}.ball.green{background:#9bd4a7}.result{font-size:14px;line-height:1.65;min-height:48px;color:#d6d9e6}.log{max-height:180px;overflow:auto;font-size:13px;line-height:1.7;color:#c4c9d8}.log div{border-bottom:1px dotted #50566c;padding:3px 0}.bottom{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.footnote{font-size:12px;color:#9ea5ba;margin-top:12px}.modal{display:none;position:fixed;inset:0;background:#10131dcc;place-items:center;padding:20px;z-index:9}.modal.show{display:grid}.modalbox{max-width:460px;width:100%;background:#2b3043;border:4px solid var(--yellow);padding:20px;box-shadow:8px 8px #0b0d15;text-align:center}.modalbox h2{font-family:'Press Start 2P';font-size:14px;line-height:2}.modalbox .prize{font-size:25px;color:var(--yellow);margin:15px}.modalbox button{margin-top:10px;width:100%}
 .sim-hero{display:grid;gap:10px}.age-line{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.age-line>div,.summary-item{background:#202438;border:2px solid #4a5169;padding:10px}.age-line small,.summary-item small{display:block;color:#aeb5ca;font-size:12px;margin-bottom:6px}.age-line strong{font-size:17px}.summary-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.summary-item strong{font-size:17px}.rank-record{margin-top:12px;line-height:1.9;color:#d6d9e6}.rank-record b{color:var(--yellow)}.character .head{position:relative}.character.age-40 .wrinkle,.character.age-40 .hair{display:block}.character.age-40 .wrinkle{display:block;opacity:.35}.character.age-40 .hair{background:#71665e}
@@ -83,7 +83,7 @@ h2{font-size:16px;margin:0 0 10px;color:var(--yellow)}.rightcol{display:grid;gap
  .wrap{padding:12px;max-width:100%;}
  .grid{grid-template-columns:minmax(0,1fr);gap:12px}
  .bottom{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}
- .rightcol{gap:12px}
+ .rightcol{gap:12px}\n #simulationPanel{position:static}
  .scene{min-height:280px!important}
  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
  .life-dashboard{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
@@ -205,56 +205,34 @@ body{padding-bottom:0}
   #achievementList,#bigWinHistory{max-height:220px}
 }
 
-
-/* Mobile result modal: 자연스러운 스크롤 */
+/* Mobile result modal: scroll the content naturally; Continue stays at the end */
 .modal{
-  overflow-y:auto;
-  -webkit-overflow-scrolling:touch;
-  overscroll-behavior:contain;
-  padding:12px;
-  padding-top:max(12px,env(safe-area-inset-top));
+  overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  padding:12px;padding-top:max(12px,env(safe-area-inset-top));
   padding-bottom:max(12px,env(safe-area-inset-bottom));
 }
-
 .modalbox{
-  max-height:calc(100vh - 24px);
-  max-height:calc(100dvh - 24px);
-  overflow-y:auto;
-  overscroll-behavior:contain;
-  margin:auto;
-  scrollbar-gutter:stable;
+  max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);
+  overflow-y:auto;overscroll-behavior:contain;margin:auto;scrollbar-gutter:stable;
 }
-
-/* 계속 살아가기 버튼은 맨 마지막에 자연스럽게 배치 */
+/* The continue button is deliberately NOT sticky or fixed. It follows all result content. */
 #modalContinue{
-  position:static;
-  display:block;
-  width:100%;
-  background:#b77b49;
-  box-shadow:none;
-  min-height:48px;
-  margin-top:12px;
+  position:static;display:block;width:100%;background:#b77b49;
+  box-shadow:none;min-height:48px;margin-top:12px;
 }
-
 @media(max-width:800px){
-  .modal{
-    padding-left:10px;
-    padding-right:10px;
-  }
-
-  .modalbox{
-    padding:12px;
-    max-height:calc(100vh - 20px);
-    max-height:calc(100dvh - 20px);
-  }
-
-  #modalContinue{
-    position:static;
-    min-height:52px;
-    font-size:16px;
-  }
+  .modal{padding-left:10px;padding-right:10px}
+  .modalbox{padding:12px;max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px)}
+  #modalContinue{position:static;min-height:52px;font-size:16px}
 }
 
+
+/* Desktop play layout: keep the scene and the main simulation controls in view together */
+@media(min-width:801px){
+ .rightcol{min-width:0}
+ #simulationPanel{position:sticky;top:14px;z-index:4}
+ .scene{min-height:340px!important}
+}
 
 </style></head><body>
 <div class="intro" id="introScreen"><div class="intro-card"><h1>LOTTO LIFE</h1><p>가상 로또 시뮬레이션을 시작합니다.<br>닉네임과 시작 나이를 설정해주세요.</p><input id="playerNameInput" maxlength="20" placeholder="이름 / 닉네임" autocomplete="nickname"><input id="playerAgeInput" type="number" min="1" max="100" value="" placeholder="시작 나이" aria-label="시작 나이"><button class="btn" onclick="startGame()">시작하기</button></div></div>
@@ -270,7 +248,10 @@ body{padding-bottom:0}
   <div class="life-dashboard"><div class="life-stat"><small>⏳ 살아온 시간</small><strong id="elapsedDisplay">0일</strong></div><div class="life-stat"><small>🎂 현재 나이</small><strong id="ageDisplay">19세</strong></div><div class="life-stat"><small>📅 현재 연도</small><strong id="simDateDisplay">2026년</strong></div><div class="life-stat"><small>🎫 구매 게임</small><strong id="ticketCount">0게임</strong></div><div class="life-stat"><small>💰 누적 당첨금</small><strong id="winnings">0원</strong></div><div class="life-stat"><small>💸 누적 구매액</small><strong id="lottoSpent">0원</strong></div><div class="life-stat highlight"><small>📈 누적 손익</small><strong id="netResult">0원</strong></div><div class="life-stat"><small>🏅 최고 당첨</small><strong id="highestRank">아직 없음</strong></div></div>
  </div>
 </section>
-<section class="panel" style="margin-top:14px">
+
+</main>
+<aside class="rightcol">
+<section class="panel" id="simulationPanel">
  <h2>⏩ 로또 시뮬레이션</h2>
  <div class="day" style="margin-bottom:10px">매주 자동으로 로또를 구매하고 추첨합니다. 선택한 구매 게임 수와 관계없이 시뮬레이션은 계속 진행됩니다.</div>
  <div style="background:#202438;padding:12px;border:2px solid #4a5169">
@@ -281,8 +262,6 @@ body{padding-bottom:0}
  <div class="actions" style="margin-top:8px"><button class="btn lotto" onclick="fastForward(3650)">⏩ 10년 진행</button><button class="btn upgrade" onclick="shareResult()">🔗 결과 공유하기</button></div>
  <div class="footnote">구매 금액은 시뮬레이션 통계에 반영됩니다. 가상 지갑이나 생활비 계산은 없습니다. 1등에 당첨되지 않은 채 노년이 될 수도 있습니다.</div>
 </section>
-</main>
-<aside class="rightcol">
  <section class="panel"><h2>🏅 등수별 당첨 기록</h2><div class="rank-record" id="rankRecord"></div></section>
  <section class="panel"><h2>🍀 역대 1·2등 당첨 번호</h2>
   <div class="day" style="margin-bottom:9px">앞으로 당첨되는 1등·2등의 구매 번호와 추첨 번호를 자동으로 보관합니다.</div>
