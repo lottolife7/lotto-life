@@ -183,10 +183,27 @@ h2{font-size:16px;margin:0 0 10px;color:var(--yellow)}.rightcol{display:grid;gap
 @media(max-width:700px){.scene{min-height:330px!important}.scene-story{padding:9px 10px}.scene-story #lifeNewsText{font-size:13px}.scene .character{bottom:116px;left:48%}}
 
 
-.site-footer{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;background:rgba(20,24,37,.96);border-top:1px solid #414961;color:#aeb5ca;font-size:12px;text-align:center;backdrop-filter:blur(8px)}
+.site-footer{position:static;width:100%;margin-top:18px;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;background:rgba(20,24,37,.96);border-top:1px solid #414961;color:#aeb5ca;font-size:12px;text-align:center;backdrop-filter:blur(8px)}
 .site-footer a{color:#f5cc61;text-decoration:none}.site-footer a:hover{text-decoration:underline}
-body{padding-bottom:58px}
-@media(max-width:520px){.site-footer{font-size:11px;padding:10px 8px;gap:6px}body{padding-bottom:66px}}
+body{padding-bottom:0}
+@media(max-width:520px){.site-footer{font-size:11px;padding:10px 8px;gap:6px;padding-bottom:max(10px,env(safe-area-inset-bottom))}}
+
+
+/* Keep long achievement and history lists compact and independently scrollable */
+#achievementList,
+#bigWinHistory{
+  max-height:260px;
+  overflow-y:auto;
+  overflow-x:hidden;
+  padding-right:6px;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-gutter:stable;
+}
+#achievementList>div{min-width:0}
+@media(max-width:520px){
+  #achievementList,#bigWinHistory{max-height:220px}
+}
 
 /* Mobile result modal: scroll long content while keeping Continue reachable */
 .modal{
