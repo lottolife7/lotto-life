@@ -83,7 +83,6 @@ h2{font-size:16px;margin:0 0 10px;color:var(--yellow)}.rightcol{display:grid;gap
 .event-card .event-emoji{font-size:38px;display:block;margin-bottom:5px}.event-card .event-head{color:#f5cc61;font-size:12px;letter-spacing:1px;font-weight:bold}.event-card .event-title{font-size:20px;font-weight:bold;margin:8px 0;color:#fff}.event-card .event-desc{color:#d6d9e6;font-size:13px;line-height:1.6}
 #winModal.show.event-rank-1 .modalbox{border-color:#ffdf63;box-shadow:0 0 0 3px #f5cc6133,0 0 36px #f5cc61aa,8px 8px #0b0d15;animation:jackpotPulse 1.4s ease-in-out infinite alternate}
 #winModal.show.event-rank-2 .modalbox{border-color:#b9d5ff;box-shadow:0 0 28px #8bbcff88,8px 8px #0b0d15}
-#winModal.show.event-rank-3 .modalbox{border-color:#f1a66b;box-shadow:0 0 22px #f1a66b66,8px 8px #0b0d15}
 @keyframes jackpotPulse{from{filter:brightness(1)}to{filter:brightness(1.2)}}
 @keyframes eventReveal{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:480px){.pixel-house.h2{right:2%;transform:scale(.68)}.pixel-house.h1{left:1%;transform:scale(.58)}.event-card .event-title{font-size:18px}.event-card .event-emoji{font-size:32px}}
@@ -742,8 +741,9 @@ async function fastForward(days){
    state.firstRankAge=state.firstRankAge||{1:null,2:null,3:null};
    for(const r of [1,2,3])if(outcome.prizes[r]&&state.firstRankAge[r]===null)state.firstRankAge[r]=ageAtDay(fastStartDay+(w+1)*7);
    if(outcome.prizes[1]&&firstJackpotWeek===null)firstJackpotWeek=w+1;
-   if(outcome.winningTickets.length){
-    fastBigWins.push({week:w+1,winning:outcome.winning,bonus:outcome.bonus,entries:outcome.winningTickets});
+   const majorWinningTickets=outcome.winningTickets.filter(item=>item.rank===1||item.rank===2);
+   if(majorWinningTickets.length){
+    fastBigWins.push({week:w+1,winning:outcome.winning,bonus:outcome.bonus,entries:majorWinningTickets});
    }
    // 추첨 날짜까지 달력을 진행한 뒤, 1·2등 구매 조합을 영구 기록한다.
    for(let d=0;d<7;d++)advanceFastCalendarDay();
@@ -782,10 +782,10 @@ async function fastForward(days){
  }
 }
 function eventCardForRank(rank,period='',count=1){
- const data={1:{emoji:'💎',head:'JACKPOT · 인생 최대 사건',title:'인생 역전의 순간!',desc:'당첨의 순간을 기억하세요. 로또 인생의 새로운 장이 열렸습니다.'},2:{emoji:'✨',head:'LUCKY EVENT · 기적의 행운',title:'2등 당첨! 믿기 어려운 순간',desc:'1등과 단 한 끗 차이. 그래도 이 행운은 분명 오래 기억될 거예요.'},3:{emoji:'🎉',head:'LUCKY EVENT · 특별한 날',title:'3등 당첨! 일상에 찾아온 행운',desc:'기다림 끝에 찾아온 반가운 소식. 오늘은 축하할 날입니다.'}};
+ const data={1:{emoji:'💎',head:'JACKPOT · 인생 최대 사건',title:'인생 역전의 순간!',desc:'당첨의 순간을 기억하세요. 로또 인생의 새로운 장이 열렸습니다.'},2:{emoji:'✨',head:'LUCKY EVENT · 기적의 행운',title:'2등 당첨! 믿기 어려운 순간',desc:'1등과 단 한 끗 차이. 그래도 이 행운은 분명 오래 기억될 거예요.'}};
  const d=data[rank];if(!d)return '';const suffix=count>1?` · ${count}회 당첨`:'';return `<div class="event-card event-rank-${rank}"><span class="event-emoji">${d.emoji}</span><div class="event-head">${d.head}${period?` · ${period}`:''}</div><div class="event-title">${d.title}${suffix}</div><div class="event-desc">${d.desc}</div></div>`;
 }
-function setModalEventClass(rank){const m=document.getElementById('winModal');m.classList.remove('event-rank-1','event-rank-2','event-rank-3');if(rank>=1&&rank<=3)m.classList.add(`event-rank-${rank}`);}
+function setModalEventClass(rank){const m=document.getElementById('winModal');m.classList.remove('event-rank-1','event-rank-2','event-rank-3');if(rank===1||rank===2)m.classList.add(`event-rank-${rank}`);}
 function showFastModal(total,counts,period,games=0,spent=0,firstJackpotWeek=null,fastBigWins=[],unlockedNow=[]){
  // 요약 모달은 당첨 모달의 잠금/대기 상태를 이어받지 않는다.
  clearTimeout(modalTimer); modalLocked=false; modalManualOnly=false; modalUnlock=null;
@@ -794,9 +794,9 @@ function showFastModal(total,counts,period,games=0,spent=0,firstJackpotWeek=null
  document.getElementById('modalBalls').innerHTML='';
  document.getElementById('modalPrize').textContent=`총 당첨금 ${fmt(total)}`;
  const rankText=Object.entries(counts).filter(([r,n])=>n>0).map(([r,n])=>`${r}등 ${n}개`).join(' · ')||'당첨 없음';
- const eventRank=[1,2,3].find(r=>(counts[r]||0)>0)||0;setModalEventClass(eventRank);if(eventRank)playWinSound(eventRank);
+ const eventRank=[1,2].find(r=>(counts[r]||0)>0)||0;setModalEventClass(eventRank);if(eventRank)playWinSound(eventRank);
  const jackpotText=(state.firstJackpotAt||firstJackpotWeek!==null)?(state.firstJackpotAt?`첫 1등 당첨: ${state.firstJackpotAt}`:`1등 당첨! ${firstJackpotWeek}주차`):'';
- const highWinsHtml=fastBigWins.length?`<div style=\"margin-top:12px;text-align:left;max-height:240px;overflow:auto\"><b>🎫 3등 이상 당첨 번호 기록</b>${fastBigWins.map(w=>`<div style=\"border:1px solid #69738c;padding:8px;margin-top:8px;border-radius:6px\"><div style=\"font-size:12px;color:#f5cc61\">${w.week}주차 추첨</div><div class=\"balls\">${w.winning.map(n=>ballHtml(n)).join('')}${ballHtml(w.bonus,'red')}</div>${ticketDetailHtml(w.entries,w.winning,w.bonus)}</div>`).join('')}</div>`:'';document.getElementById('modalText').innerHTML=`${eventRank?eventCardForRank(eventRank,period,counts[eventRank]):''}현재 ${ageAtDay(state.day)}세 · ${games}게임 구매 · 누적 구매액 ${fmt(state.lottoSpent)}<br>${rankText}${jackpotText?`<br>${jackpotText}`:''}${unlockedNow.length?`<br><br>🏆 새 업적: ${unlockedNow.map(a=>a.icon+' '+a.name).join(' · ')}`:''}${highWinsHtml}`;
+ const highWinsHtml=fastBigWins.length?`<div style=\"margin-top:12px;text-align:left;max-height:240px;overflow:auto\"><b>🎫 2등 이상 당첨 번호 기록</b>${fastBigWins.map(w=>`<div style=\"border:1px solid #69738c;padding:8px;margin-top:8px;border-radius:6px\"><div style=\"font-size:12px;color:#f5cc61\">${w.week}주차 추첨</div><div class=\"balls\">${w.winning.map(n=>ballHtml(n)).join('')}${ballHtml(w.bonus,'red')}</div>${ticketDetailHtml(w.entries,w.winning,w.bonus)}</div>`).join('')}</div>`:'';document.getElementById('modalText').innerHTML=`${eventRank?eventCardForRank(eventRank,period,counts[eventRank]):''}현재 ${ageAtDay(state.day)}세 · ${games}게임 구매 · 누적 구매액 ${fmt(state.lottoSpent)}<br>${rankText}${jackpotText?`<br>${jackpotText}`:''}${unlockedNow.length?`<br><br>🏆 새 업적: ${unlockedNow.map(a=>a.icon+' '+a.name).join(' · ')}`:''}${highWinsHtml}`;
  document.getElementById('winModal').classList.add('show');
 }
 
@@ -815,8 +815,7 @@ function showModal(rank,counts,win,bonus,winningTickets=[],titleOverride=''){
 function lockModalForRank(rank){
  clearTimeout(modalTimer);modalLocked=false;modalManualOnly=false;
  const btn=document.getElementById('modalContinue');
- if(rank===3){modalLocked=true;let remaining=3;btn.disabled=true;btn.textContent=`결과 확인 (${remaining})`;modalTimer=setInterval(()=>{remaining--;if(remaining<=0){clearInterval(modalTimer);modalLocked=false;btn.disabled=false;btn.textContent='계속 진행하기'}else btn.textContent=`결과 확인 (${remaining})`},1000)}
- else if(rank===2){modalLocked=true;let remaining=4;btn.disabled=true;btn.textContent=`결과 확인 (${remaining})`;modalTimer=setInterval(()=>{remaining--;if(remaining<=0){clearInterval(modalTimer);modalLocked=false;btn.disabled=false;btn.textContent='계속 진행하기'}else btn.textContent=`결과 확인 (${remaining})`},1000)}
+ if(rank===2){modalLocked=true;let remaining=4;btn.disabled=true;btn.textContent=`결과 확인 (${remaining})`;modalTimer=setInterval(()=>{remaining--;if(remaining<=0){clearInterval(modalTimer);modalLocked=false;btn.disabled=false;btn.textContent='계속 진행하기'}else btn.textContent=`결과 확인 (${remaining})`},1000)}
  else if(rank===1){modalLocked=true;modalManualOnly=true;btn.disabled=false;btn.textContent='당첨 확인 후 계속하기'}
  else {btn.disabled=false;btn.textContent='계속 살아가기'}
 }
