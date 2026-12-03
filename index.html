@@ -725,7 +725,8 @@ function restartLifeFromScratch(event){
  try{localStorage.removeItem('lottoLifeSave');}catch(e){}
  clearInterval(modalTimer);clearTimeout(modalTimer);modalTimer=null;modalLocked=false;modalManualOnly=false;fastProgressRunning=false;
  if(modalUnlock){const u=modalUnlock;modalUnlock=null;u();}
- state={...defaultState,rankCounts:{1:0,2:0,3:0,4:0,5:0},firstRankAge:{1:null,2:null,3:null},bigWinHistory:[],drawCount:0,achievements:[],log:[]};
+ const resetToday=new Date();
+ state={...defaultState,startYear:resetToday.getFullYear(),year:resetToday.getFullYear(),month:resetToday.getMonth()+1,date:resetToday.getDate(),weekday:((resetToday.getDay()+6)%7)+1,day:1,rankCounts:{1:0,2:0,3:0,4:0,5:0},firstRankAge:{1:null,2:null,3:null},bigWinHistory:[],drawCount:0,achievements:[],log:[]};
  document.getElementById('winModal').classList.remove('show');document.body.classList.remove('started');
  document.getElementById('gameWrap').style.display='none';document.getElementById('introScreen').style.display='grid';
  const input=document.getElementById('playerNameInput');input.value='';const ageInput=document.getElementById('playerAgeInput');if(ageInput)ageInput.value='';input.focus();render();
@@ -734,7 +735,7 @@ function resetGame(){ restartLifeFromScratch(); }
 document.getElementById('resetLifeButton').addEventListener('click',restartLifeFromScratch);
 
 
-function startGame(){const input=document.getElementById('playerNameInput');const ageInput=document.getElementById('playerAgeInput');const name=(input.value||'').trim();const startAge=Math.floor(Number(ageInput.value));if(!name){input.focus();alert('이름 또는 닉네임을 입력해주세요.');return;}if(!Number.isFinite(startAge)||startAge<1||startAge>100){ageInput.focus();alert('시작 나이는 1세부터 100세까지 입력할 수 있습니다.');return;}state.name=name;state.startAge=startAge;state.startYear=state.year;state.day=1;document.body.classList.add('started');document.getElementById('gameWrap').style.display='block';document.getElementById('introScreen').style.display='none';if(!state.log.length)logMsg(`${name}의 로또 인생이 시작됐다.`);render()}
+function startGame(){const input=document.getElementById('playerNameInput');const ageInput=document.getElementById('playerAgeInput');const name=(input.value||'').trim();const startAge=Math.floor(Number(ageInput.value));if(!name){input.focus();alert('이름 또는 닉네임을 입력해주세요.');return;}if(!Number.isFinite(startAge)||startAge<1||startAge>100){ageInput.focus();alert('시작 나이는 1세부터 100세까지 입력할 수 있습니다.');return;}const startToday=new Date();state.name=name;state.startAge=startAge;state.startYear=startToday.getFullYear();state.year=startToday.getFullYear();state.month=startToday.getMonth()+1;state.date=startToday.getDate();state.weekday=((startToday.getDay()+6)%7)+1;state.day=1;document.body.classList.add('started');document.getElementById('gameWrap').style.display='block';document.getElementById('introScreen').style.display='none';if(!state.log.length)logMsg(`${name}의 로또 인생이 시작됐다.`);render()}
 document.getElementById('playerNameInput').addEventListener('keydown',e=>{if(e.key==='Enter')startGame()});
 
 
