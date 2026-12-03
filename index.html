@@ -14,7 +14,15 @@ h2{font-size:16px;margin:0 0 10px;color:var(--yellow)}.rightcol{display:grid;gap
 .sim-hero{display:grid;gap:10px}.age-line{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.age-line>div,.summary-item{background:#202438;border:2px solid #4a5169;padding:10px}.age-line small,.summary-item small{display:block;color:#aeb5ca;font-size:12px;margin-bottom:6px}.age-line strong{font-size:17px}.summary-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.summary-item strong{font-size:17px}.rank-record{margin-top:12px;line-height:1.9;color:#d6d9e6}.rank-record b{color:var(--yellow)}.character .head{position:relative}.character.age-40 .wrinkle,.character.age-40 .hair{display:block}.character.age-40 .wrinkle{display:block;opacity:.35}.character.age-40 .hair{background:#71665e}
 /* LIFE DASHBOARD redesign */
 .logo{font-family:'Galmuri11',monospace;font-size:clamp(24px,4vw,34px);letter-spacing:1px;color:#f5cc61;text-shadow:3px 3px #10131d;line-height:1.35}
-.top{align-items:center}.top>div:first-child{display:grid;gap:5px}.sub{font-size:14px;color:#cbd4e8}
+.top{align-items:center}.top>div:first-child{display:grid;gap:5px}
+.top-tools{display:grid;justify-items:end;gap:7px;min-width:0}
+.sound-panel{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;padding:7px 9px;background:#202438;border:1px solid #49536b;color:#dce2ef;font-size:12px}
+.sound-panel label{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.sound-panel input[type=checkbox]{accent-color:#9bd4a7;width:14px;height:14px;margin:0}
+.sound-volume input{width:74px;accent-color:#f5cc61}
+.bgm-track{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.bgm-track button{border:1px solid #68738e;background:#343b55;color:#f5eddb;padding:3px 7px;font:inherit;cursor:pointer}.bgm-track button:hover{background:#4a5674}
+@media(max-width:800px){.top-tools{width:100%;justify-items:start}.sound-panel{justify-content:flex-start;width:100%;gap:9px}.sound-volume input{width:65px}}
+.sub{font-size:14px;color:#cbd4e8}
 .scene{border-color:#27344b;box-shadow:inset 0 0 0 2px #f5eddb;min-height:360px!important;background:linear-gradient(#91c4dc 0 66%,#79a77a 66% 100%)!important}
 .scene:before{content:'☀';position:absolute;right:9%;top:11%;font-size:clamp(34px,6vw,58px);color:#ffe58c;text-shadow:2px 2px #d9a84d;opacity:.95}
 .scene:after{content:'';position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(90deg,#75976c,#8eaf78,#71956b);clip-path:polygon(0 35%,20% 5%,40% 45%,65% 0,85% 40%,100% 15%,100% 100%,0 100%);z-index:0}
@@ -287,7 +295,15 @@ body{padding-bottom:0}
 <input id="playerNameInput" maxlength="20" placeholder="이름 / 닉네임" autocomplete="nickname">
 <input id="playerAgeInput" type="number" min="1" max="100" value="" placeholder="시작 나이" aria-label="시작 나이">
 <button class="btn" onclick="startGame()">시작하기</button></div></div>
-<div class="wrap" id="gameWrap"><header class="top"><div><div class="logo" id="gameTitle">로또 인생</div><div class="sub" id="lifeTitle">🍀 평범한 로또 도전자</div></div><div class="badge" id="dateBadge">19세 · 2026년 11월 27일</div></header>
+<div class="wrap" id="gameWrap"><header class="top"><div><div class="logo" id="gameTitle">로또 인생</div><div class="sub" id="lifeTitle">🍀 평범한 로또 도전자</div></div><div class="top-tools">
+ <div class="badge" id="dateBadge">19세 · 2026년 11월 27일</div>
+ <div class="sound-panel" aria-label="사운드 설정">
+  <label><input id="bgmToggle" type="checkbox" checked> 🎵 BGM</label>
+  <div class="bgm-track" aria-label="BGM 재생목록"><button type="button" id="bgmPrev" aria-label="이전 곡">◀</button><button type="button" id="bgmNext" aria-label="다음 곡">▶</button></div>
+  <label><input id="sfxToggle" type="checkbox" checked> 🔊 효과음</label>
+  <label class="sound-volume">음량 <input id="soundVolume" type="range" min="0" max="100" value="35"></label>
+ </div>
+</div></header>
 <div class="grid"><main>
 <section class="panel">
  <div class="sim-hero">
@@ -311,7 +327,7 @@ body{padding-bottom:0}
  </div>
  <div class="actions" style="margin-top:10px"><button class="btn advance" onclick="fastForward(28)">📅 1개월 진행</button><button class="btn advance" onclick="fastForward(365)">🗓️ 1년 진행</button></div>
  <div class="actions" style="margin-top:8px"><button class="btn lotto" onclick="fastForward(3650)">⏩ 10년 진행</button><button class="btn upgrade" onclick="shareResult()">🔗 결과 공유하기</button></div>
- <div class="footnote">구매 금액은 1주 최대 10만원으로 제한됩니다.</div>
+ <div class="footnote">구매 금액은 시뮬레이션 통계에 반영됩니다. 가상 지갑이나 생활비 계산은 없습니다. 1등에 당첨되지 않은 채 노년이 될 수도 있습니다.</div>
 </section>
 <button id="resetLifeButton" type="button" class="btn advance reset-life-button">🗑️ 새 인생 시작</button>
 </aside></div>
@@ -358,8 +374,99 @@ body{padding-bottom:0}
 </footer>
 <script>
 document.getElementById('copyrightYear').textContent = new Date().getFullYear();
+
 const today=new Date();const defaultState={name:'',startAge:19,startYear:today.getFullYear(),day:1,weekday:((today.getDay()+6)%7)+1,year:today.getFullYear(),month:today.getMonth()+1,date:today.getDate(),allTickets:0,lottoSpent:0,winnings:0,rankCounts:{1:0,2:0,3:0,4:0,5:0},log:[],lastDraw:null,firstRankAge:{1:null,2:null,3:null},firstJackpotAt:null,bigWinHistory:[],drawCount:0,achievements:[],storyHistory:[],lastEvent:'로또를 시작한 첫날. 이 작은 기대가 인생의 어떤 장면으로 이어질까?'};
 let state={...defaultState};
+let soundPrefs={bgm:true,sfx:true,volume:0.35,track:0};
+let audioContext=null,bgmAudio=null,currentBgmIndex=0;
+const bgmPlaylist=[
+ {name:'Pixel Stars at Dusk (1)',src:'audio/Pixel Stars at Dusk (1).mp3'},
+ {name:'Pixel Stars at Dusk',src:'audio/Pixel Stars at Dusk.mp3'},
+ {name:'Pixelated Afternoon (1)',src:'audio/Pixelated Afternoon (1).mp3'},
+ {name:'Pixelated Afternoon',src:'audio/Pixelated Afternoon.mp3'},
+ {name:'Arcade Dreams (1)',src:'audio/Arcade Dreams (1).mp3'},
+ {name:'Arcade Dreams',src:'audio/Arcade Dreams.mp3'}
+];
+try{const savedSound=JSON.parse(localStorage.getItem('lottoLifeSound')||'null');if(savedSound)soundPrefs={...soundPrefs,...savedSound};}catch(e){}
+function saveSoundPrefs(){try{localStorage.setItem('lottoLifeSound',JSON.stringify(soundPrefs));}catch(e){}}
+function getAudio(){
+ const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
+ if(!audioContext)audioContext=new AC();
+ if(audioContext.state==='suspended')audioContext.resume().catch(()=>{});
+ return audioContext;
+}
+function chipTone(freq,duration=0.14,wave='square',gain=0.035,delay=0){
+ if(!soundPrefs.sfx)return;
+ const ctx=getAudio();if(!ctx)return;
+ const start=ctx.currentTime+delay,osc=ctx.createOscillator(),amp=ctx.createGain();
+ osc.type=wave;osc.frequency.setValueAtTime(freq,start);
+ amp.gain.setValueAtTime(0.0001,start);
+ amp.gain.exponentialRampToValueAtTime(Math.max(0.00015,gain*soundPrefs.volume/0.35),start+0.008);
+ amp.gain.exponentialRampToValueAtTime(0.0001,start+duration);
+ osc.connect(amp);amp.connect(ctx.destination);osc.start(start);osc.stop(start+duration+0.02);
+}
+function playClickSound(){
+ chipTone(880,0.045,'square',0.025);
+ chipTone(1174.66,0.055,'square',0.018,0.035);
+}
+function playWinSound(rank){
+ const phrases={
+  1:[523.25,659.25,783.99,1046.5,783.99,1046.5,1318.51,1567.98,1318.51,1567.98],
+  2:[523.25,659.25,783.99,1046.5,987.77,1174.66],
+  3:[523.25,659.25,783.99,880],
+  4:[659.25,783.99,880],
+  5:[783.99,987.77]
+ };
+ (phrases[rank]||phrases[5]).forEach((n,i)=>chipTone(n,rank===1?0.19:0.13,'square',rank===1?0.045:0.035,i*(rank===1?0.105:0.09)));
+ if(rank===1){
+  [261.63,329.63,392,523.25].forEach((n,i)=>chipTone(n,0.42,'triangle',0.035,0.35+i*0.12));
+ }
+}
+
+function ensureBgmAudio(){
+ if(!bgmAudio){
+  bgmAudio=new Audio(bgmPlaylist[currentBgmIndex].src);
+  bgmAudio.preload='none';
+  bgmAudio.volume=soundPrefs.volume;
+  bgmAudio.addEventListener('ended',()=>changeBgmTrack(1,true));
+ }
+ return bgmAudio;
+}
+function startBgm(){
+ if(!soundPrefs.bgm)return;
+ const audio=ensureBgmAudio();
+ if(audio.src!==new URL(bgmPlaylist[currentBgmIndex].src,document.baseURI).href){audio.src=bgmPlaylist[currentBgmIndex].src;}
+ audio.volume=soundPrefs.volume;
+ if(audio.paused)audio.play().catch(()=>{});
+ 
+}
+function stopBgm(){if(bgmAudio)bgmAudio.pause();}
+function changeBgmTrack(direction,autoplay=true){
+ currentBgmIndex=(currentBgmIndex+direction+bgmPlaylist.length)%bgmPlaylist.length;
+ soundPrefs.track=currentBgmIndex;saveSoundPrefs();
+ const audio=ensureBgmAudio();audio.pause();audio.src=bgmPlaylist[currentBgmIndex].src;audio.currentTime=0;
+ 
+ if(autoplay&&soundPrefs.bgm)audio.play().catch(()=>{});
+}
+function syncSoundControls(){
+ const b=document.getElementById('bgmToggle'),s=document.getElementById('sfxToggle'),v=document.getElementById('soundVolume');
+ if(b)b.checked=!!soundPrefs.bgm;if(s)s.checked=!!soundPrefs.sfx;if(v)v.value=Math.round(soundPrefs.volume*100);
+ currentBgmIndex=Math.max(0,Math.min(bgmPlaylist.length-1,Number(soundPrefs.track)||0));
+}
+
+// 사운드 설정은 soundPrefs 초기화 이후 연결한다.
+syncSoundControls();
+document.getElementById('bgmToggle').addEventListener('change',e=>{soundPrefs.bgm=e.target.checked;saveSoundPrefs();if(soundPrefs.bgm)startBgm();else stopBgm();});
+document.getElementById('sfxToggle').addEventListener('change',e=>{soundPrefs.sfx=e.target.checked;saveSoundPrefs();});
+document.getElementById('soundVolume').addEventListener('input',e=>{soundPrefs.volume=Number(e.target.value)/100;saveSoundPrefs();if(bgmAudio)bgmAudio.volume=soundPrefs.volume;});
+document.getElementById('bgmPrev').addEventListener('click',()=>changeBgmTrack(-1));
+document.getElementById('bgmNext').addEventListener('click',()=>changeBgmTrack(1));
+document.addEventListener('click',e=>{
+ if(e.target.closest('#bgmToggle,#sfxToggle,#soundVolume,#bgmPrev,#bgmNext'))return;
+ if(e.target.closest('button,.btn,[role="tab"]'))playClickSound();
+ if(soundPrefs.bgm)startBgm();
+},true);
+
 const weekdays=['월요일','화요일','수요일','목요일','금요일','토요일','일요일'];
 const prizeAmounts={1:2000000000,2:70000000,3:1500000,4:50000,5:5000};let modalLocked=false, modalUnlock=null, modalTimer=null, modalManualOnly=false;
 function fmt(n){return Math.floor(n).toLocaleString('ko-KR')+'원'} function ageAtDay(day){return Number(state.startAge||0)+Math.max(0,Number(state.year||today.getFullYear())-Number(state.startYear||today.getFullYear()))}
@@ -690,7 +797,7 @@ function showFastModal(total,counts,period,games=0,spent=0,firstJackpotWeek=null
  document.getElementById('modalBalls').innerHTML='';
  document.getElementById('modalPrize').textContent=`총 당첨금 ${fmt(total)}`;
  const rankText=Object.entries(counts).filter(([r,n])=>n>0).map(([r,n])=>`${r}등 ${n}개`).join(' · ')||'당첨 없음';
- const eventRank=[1,2,3].find(r=>(counts[r]||0)>0)||0;setModalEventClass(eventRank);
+ const eventRank=[1,2,3].find(r=>(counts[r]||0)>0)||0;setModalEventClass(eventRank);if(eventRank)playWinSound(eventRank);
  const jackpotText=(state.firstJackpotAt||firstJackpotWeek!==null)?(state.firstJackpotAt?`첫 1등 당첨: ${state.firstJackpotAt}`:`1등 당첨! ${firstJackpotWeek}주차`):'';
  const highWinsHtml=fastBigWins.length?`<div style=\"margin-top:12px;text-align:left;max-height:240px;overflow:auto\"><b>🎫 3등 이상 당첨 번호 기록</b>${fastBigWins.map(w=>`<div style=\"border:1px solid #69738c;padding:8px;margin-top:8px;border-radius:6px\"><div style=\"font-size:12px;color:#f5cc61\">${w.week}주차 추첨</div><div class=\"balls\">${w.winning.map(n=>ballHtml(n)).join('')}${ballHtml(w.bonus,'red')}</div>${ticketDetailHtml(w.entries,w.winning,w.bonus)}</div>`).join('')}</div>`:'';document.getElementById('modalText').innerHTML=`${eventRank?eventCardForRank(eventRank,period,counts[eventRank]):''}현재 ${ageAtDay(state.day)}세 · ${games}게임 구매 · 누적 구매액 ${fmt(state.lottoSpent)}<br>${rankText}${jackpotText?`<br>${jackpotText}`:''}${unlockedNow.length?`<br><br>🏆 새 업적: ${unlockedNow.map(a=>a.icon+' '+a.name).join(' · ')}`:''}${highWinsHtml}`;
  document.getElementById('winModal').classList.add('show');
@@ -704,7 +811,7 @@ function showModal(rank,counts,win,bonus,winningTickets=[],titleOverride=''){
  let sum=Object.keys(counts).filter(k=>counts[k]).map(k=>`${k}등 ${counts[k]}회`).join(', ');
  const prizeTotal=Object.entries(counts).reduce((acc,[r,n])=>acc+(Number(r)>0?prizeAmounts[r]*n:0),0);
  document.getElementById('modalPrize').textContent=`총 당첨금 ${fmt(prizeTotal)} · ${sum}`;
- setModalEventClass(rank);document.getElementById('modalText').innerHTML=eventCardForRank(rank)+(rank===1?'인생이 바뀌었다! 이제 새로운 목표를 세워보자.':'당첨금이 지갑에 반영되었다. 다음 주도 도전해볼까?')+ticketDetailHtml(winningTickets,win,bonus);
+ setModalEventClass(rank);playWinSound(rank);document.getElementById('modalText').innerHTML=eventCardForRank(rank)+(rank===1?'인생이 바뀌었다! 이제 새로운 목표를 세워보자.':'당첨금이 지갑에 반영되었다. 다음 주도 도전해볼까?')+ticketDetailHtml(winningTickets,win,bonus);
  document.getElementById('winModal').classList.add('show');
  lockModalForRank(rank);
 }
