@@ -380,12 +380,12 @@ let state={...defaultState};
 let soundPrefs={bgm:true,sfx:true,volume:0.35,track:0};
 let audioContext=null,bgmAudio=null,currentBgmIndex=0;
 const bgmPlaylist=[
- {name:'Pixel Stars at Dusk (1)',src:'audio/Pixel Stars at Dusk (1).mp3'},
- {name:'Pixel Stars at Dusk',src:'audio/Pixel Stars at Dusk.mp3'},
- {name:'Pixelated Afternoon (1)',src:'audio/Pixelated Afternoon (1).mp3'},
- {name:'Pixelated Afternoon',src:'audio/Pixelated Afternoon.mp3'},
- {name:'Arcade Dreams (1)',src:'audio/Arcade Dreams (1).mp3'},
- {name:'Arcade Dreams',src:'audio/Arcade Dreams.mp3'}
+ {name:'Pixel Stars at Dusk (1)',src:'Pixel Stars at Dusk (1).mp3'},
+ {name:'Pixel Stars at Dusk',src:'Pixel Stars at Dusk.mp3'},
+ {name:'Pixelated Afternoon (1)',src:'Pixelated Afternoon (1).mp3'},
+ {name:'Pixelated Afternoon',src:'Pixelated Afternoon.mp3'},
+ {name:'Arcade Dreams (1)',src:'Arcade Dreams (1).mp3'},
+ {name:'Arcade Dreams',src:'Arcade Dreams.mp3'}
 ];
 try{const savedSound=JSON.parse(localStorage.getItem('lottoLifeSound')||'null');if(savedSound)soundPrefs={...soundPrefs,...savedSound};}catch(e){}
 function saveSoundPrefs(){try{localStorage.setItem('lottoLifeSound',JSON.stringify(soundPrefs));}catch(e){}}
