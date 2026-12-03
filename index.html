@@ -320,14 +320,14 @@ body{padding-bottom:0}
 <aside class="rightcol">
 <section class="panel" id="simulationPanel">
  <h2>⏩ 로또 시뮬레이션</h2>
- <div class="day" style="margin-bottom:10px">매주 자동으로 로또를 구매하고 추첨합니다. 선택한 구매 게임 수와 관계없이 시뮬레이션은 계속 진행됩니다.</div>
+ <div class="day" style="margin-bottom:10px">매주 자동으로 선택한 수량의 로또를 구매하고 추첨합니다.</div>
  <div style="background:#202438;padding:12px;border:2px solid #4a5169">
   <label for="fastTickets" class="day">매주 자동 구매 수량</label>
   <select id="fastTickets" style="width:100%;margin-top:7px;padding:10px;font:inherit;background:#2b3043;color:#fff;border:2px solid #65708a"><option value="1">1게임 · 주 1,000원</option><option value="5">5게임 · 주 5,000원</option><option value="10" selected>10게임 · 주 10,000원</option><option value="50">50게임 · 주 50,000원</option><option value="100">100게임 · 주 100,000원</option></select>
  </div>
  <div class="actions" style="margin-top:10px"><button class="btn advance" onclick="fastForward(28)">📅 1개월 진행</button><button class="btn advance" onclick="fastForward(365)">🗓️ 1년 진행</button></div>
  <div class="actions" style="margin-top:8px"><button class="btn lotto" onclick="fastForward(3650)">⏩ 10년 진행</button><button class="btn upgrade" onclick="shareResult()">🔗 결과 공유하기</button></div>
- <div class="footnote">구매 금액은 시뮬레이션 통계에 반영됩니다. 가상 지갑이나 생활비 계산은 없습니다. 1등에 당첨되지 않은 채 노년이 될 수도 있습니다.</div>
+ <div class="footnote">구매 금액은 1주 최대 10만원 입니다.</div>
 </section>
 <button id="resetLifeButton" type="button" class="btn advance reset-life-button">🗑️ 새 인생 시작</button>
 </aside></div>
@@ -344,7 +344,7 @@ body{padding-bottom:0}
   </section>
   <section class="record-pane" id="recordPaneNumbers" role="tabpanel" aria-labelledby="recordTabNumbers" hidden>
    <h2>🍀 역대 1·2등 당첨 번호</h2>
-   <div class="day" style="margin-bottom:9px">앞으로 당첨되는 1등·2등의 구매 번호와 추첨 번호를 자동으로 보관합니다.</div>
+   <div class="day" style="margin-bottom:9px"></div>
    <div class="actions history-filters" style="margin-bottom:10px">
     <button type="button" class="btn advance" data-history-filter="all" onclick="setHistoryFilter('all')">전체</button>
     <button type="button" class="btn advance" data-history-filter="1" onclick="setHistoryFilter('1')">🥇 1등</button>
@@ -361,7 +361,7 @@ body{padding-bottom:0}
   </section>
  </div>
 </section>
-<div class="bottom"><section class="panel"><h2>🎯 게임의 목표</h2><div class="day" style="line-height:1.8">오늘부터 시작해 로또를 매주 정해진 개수만큼 구매합니다. 과연 몇 살에 1등에 당첨될까요? 당첨되지 않을 수도 있습니다. 당신의 행운은?</div></section><section class="panel"><h2>📊 로또 당첨 확률</h2><div class="day" style="line-height:1.8">1등: 1 / 8,145,060 · <b>20억 원</b><br>2등: 1 / 1,357,510 · <b>7,000만 원</b><br>3등: 약 1 / 35,724 · <b>150만 원</b><br>4등: 약 1 / 733 · <b>5만 원</b><br>5등: 약 1 / 45 · <b>5,000원</b><br><small>※ 게임 내 당첨금은 고정값입니다. 확률·당첨금은 실제 로또와 다를 수 있습니다.</small></div></section></div>
+<div class="bottom"><section class="panel"><h2>🎯 게임의 목표</h2><div class="day" style="line-height:1.8">오늘부터 시작해 로또를 매주 정해진 개수만큼 구매합니다. 과연 몇 살에 1등에 당첨될까요? 당첨되지 않을 수도 있습니다. 당신의 행운을 시험해보세요</div></section><section class="panel"><h2>📊 로또 당첨 확률</h2><div class="day" style="line-height:1.8">1등: 1 / 8,145,060 · <b>20억 원</b><br>2등: 1 / 1,357,510 · <b>7,000만 원</b><br>3등: 약 1 / 35,724 · <b>150만 원</b><br>4등: 약 1 / 733 · <b>5만 원</b><br>5등: 약 1 / 45 · <b>5,000원</b><br><small>※ 게임 내 당첨금은 고정값입니다. 확률·당첨금은 실제 로또와 다를 수 있습니다.</small></div></section></div>
 <div class="footnote">로또 인생 시뮬레이터 · 실제 로또 구매·판매·중개 또는 당첨과 무관한 가상 게임입니다. 구매를 유도하거나 당첨을 보장하지 않으며, 게임 내 확률과 당첨금은 시뮬레이션을 위한 설정값입니다.</div></div>
 <div class="modal" id="shareCardModal" style="z-index:30"><div class="modalbox" style="max-width:520px;text-align:left"><h2 style="text-align:center">📜 로또 인생 결산</h2><div id="shareCardPreview" style="background:linear-gradient(145deg,#202438,#343b55);border:3px solid #f5cc61;padding:16px;color:#f5eddb;box-shadow:4px 4px #10131d"><div style="text-align:center;font-size:12px;color:#f5cc61;letter-spacing:2px">LOTTO LIFE · LIFE RESULT</div><div id="cardName" style="text-align:center;font-size:23px;font-weight:bold;margin:10px 0"></div><div id="cardEnding" style="text-align:center;background:#171b29;padding:10px;margin-bottom:12px;font-size:15px"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:7px"><div style="background:#171b29;padding:9px"><small>최종 나이</small><div id="cardAge" style="font-size:20px;color:#f5cc61"></div></div><div style="background:#171b29;padding:9px"><small>구매 기간</small><div id="cardDuration" style="font-size:17px"></div></div><div style="background:#171b29;padding:9px"><small>총 구매 게임</small><div id="cardTickets" style="font-size:17px"></div></div><div style="background:#171b29;padding:9px"><small>총 구매액</small><div id="cardSpent" style="font-size:17px"></div></div><div style="background:#171b29;padding:9px"><small>총 당첨금</small><div id="cardWinnings" style="font-size:17px;color:#9bd4a7"></div></div><div style="background:#171b29;padding:9px"><small>최종 손익</small><div id="cardNet" style="font-size:17px"></div></div></div><div id="cardRanks" style="margin-top:12px;background:#171b29;padding:10px;line-height:1.7"></div><div style="text-align:center;font-size:10px;color:#aeb5ca;margin-top:12px">가상 시뮬레이션 · 실제 로또 구매/당첨과 무관 · 당첨금 고정값</div></div><div class="actions" style="margin-top:12px"><button class="btn upgrade" onclick="copyResultImage()">📋 결과 이미지 복사</button><button class="btn lotto" onclick="downloadResultCard()">🖼️ 이미지 저장</button></div><button class="btn advance" style="width:100%;margin-top:8px" onclick="closeShareCard()">닫기</button></div></div>
 <div class="modal" id="winModal"><div class="modalbox"><h2 id="modalTitle">당첨!</h2><div id="modalBalls" class="balls"></div><div class="prize" id="modalPrize"></div><div id="modalText"></div><button id="modalContinue" class="btn lotto" onclick="closeModal(true)">계속 살아가기</button></div></div>
